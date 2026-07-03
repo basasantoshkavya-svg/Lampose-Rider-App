@@ -1,0 +1,138 @@
+@page "/order-request"
+@inject NavigationManager Nav
+@inject AppState AppState
+@implements IDisposable
+
+<!-- Green map background -->
+<div class="map-ph" style="position:fixed;inset:0;border-radius:0;z-index:0;">
+    <i class="bi bi-geo-alt-fill" style="position:relative;z-index:2;color:var(--primary);font-size:52px;animation:bounceY 2s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(22,163,74,.3));"></i>
+</div>
+
+<!-- Sheet overlay -->
+<div class="order-request-overlay">
+    <div class="order-request-sheet">
+
+        <!-- Header with timer -->
+        <div class="order-request-header">
+            <div class="flex items-center gap-12">
+                <!-- Conic timer ring -->
+                <div class="order-timer-ring"
+                     style="background:conic-gradient(#bbf7d0 @(_pct)%, rgba(255,255,255,.15) 0%);">
+                    <div class="order-timer-ring-bg"></div>
+                    <div class="order-timer-seconds">@_secs</div>
+                </div>
+                <div>
+                    <div class="order-request-heading">New Order Request</div>
+                    <div class="order-request-subheading">Auto-reject if no action taken</div>
+                </div>
+            </div>
+            <span class="badge-rider" style="background:rgba(187,247,208,.25);color:#bbf7d0;border:1px solid rgba(187,247,208,.3);animation:pulseDot 1.4s ease-in-out infinite;">NEW</span>
+        </div>
+
+        @if (_order != null)
+        {
+            <div style="overflow-y:auto;padding:16px 16px 24px;">
+                <!-- Restaurant info -->
+                <div class="card-tint mb-12">
+                    <div class="flex gap-12">
+                        <div class="order-restaurant-icon-lg">
+                            <i class="bi bi-shop"></i>
+                        </div>
+                        <div style="flex:1;">
+                            <div class="order-restaurant-name">@_order.RestaurantName</div>
+                            <div class="text-xs flex items-center gap-4 mt-4" style="color:var(--text-gray);">
+                                <i class="bi bi-geo-alt"></i>@_order.RestaurantAddress
+                            </div>
+                            <div class="flex items-center gap-6 mt-6">
+                                <i class="bi bi-star-fill" style="color:var(--amber);font-size:11px;"></i>
+                                <span class="fw-700 text-sm">@_order.RestaurantRating</span>
+                            </div>
+                        </div>
+                        <span class="badge-rider badge-info">Prep @_order.PrepMinutes min</span>
+                    </div>
+                </div>
+
+                <!-- Info grid -->
+                <div class="stat-grid mb-12">
+                    <div class="stat-box"><div class="stat-val">@_order.DistanceKm km</div><div class="stat-lbl">Distance</div></div>
+                    <div class="stat-box"><div class="stat-val">~@_order.EstimatedMinutes min</div><div class="stat-lbl">Est. Time</div></div>
+                    <div class="stat-box" style="background:var(--primary-light);border-color:var(--border-mid);">
+                        <div class="stat-val text-primary-r">&#8377;@_order.RiderEarnings</div>
+                        <div class="stat-lbl">You Earn</div>
+                    </div>
+                </div>
+
+                <!-- Route -->
+                <div class="card-reg mb-12">
+                    <div class="route-item">
+                        <div class="route-dot p"><i class="bi bi-shop" style="font-size:9px;"></i></div>
+                        <div class="route-info">
+                            <h6>Pickup: @_order.RestaurantName</h6>
+                            <p>@_order.RestaurantAddress</p>
+                        </div>
+                    </div>
+                    <div class="route-connector"></div>
+                    <div class="route-item">
+                        <div class="route-dot d"><i class="bi bi-house-fill" style="font-size:9px;"></i></div>
+                        <div class="route-info">
+                            <h6>Deliver: @_order.CustomerName</h6>
+                            <p>@_order.CustomerAddress</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order items -->
+                <div class="card-reg mb-14">
+                    <div class="fw-700 text-sm mb-8">Order Items (@_order.Items.Count)</div>
+                    @foreach (var item in _order.Items)
+                    {
+                        <div class="flex justify-between" style="padding:5px 0;font-size:12px;border-bottom:1px solid var(--border);">
+                            <span>@item.Name</span><span class="fw-700">x@item.Quantity</span>
+                        </div>
+                    }
+                    <div class="flex justify-between mt-8">
+                        <span class="fw-700 text-sm">Order Value</span>
+                        <span class="fw-700 text-primary-r">&#8377;@_order.OrderValue</span>
+                    </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="order-action-grid">
+                    <button class="btn-order-skip" @onclick="Reject">
+                        <i class="bi bi-x-lg"></i>Skip
+                    </button>
+                    <button class="btn-order-accept" @onclick="Accept">
+                        <i class="bi bi-check-lg"></i>Accept &mdash; &#8377;@_order.RiderEarnings
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    Order? _order;
+    int _secs = 15;
+    double _pct = 100;
+    System.Threading.Timer? _timer;
+
+    protected override void OnInitialized()
+    {
+        _order = AppState.IncomingOrder ?? AppState.GetSampleIncomingOrder();
+        _timer = new System.Threading.Timer(_ =>
+        {
+            _secs--; _pct = _secs / 15.0 * 100;
+            InvokeAsync(StateHasChanged);
+            if (_secs <= 0) { _timer?.Dispose(); InvokeAsync(() => Nav.NavigateTo("/dashboard")); }
+        }, null, 1000, 1000);
+    }
+
+    void Accept()
+    {
+        _timer?.Dispose();
+        if (_order != null) { _order.Status = OrderStatus.Accepted; AppState.ActiveOrder = _order; AppState.IncomingOrder = null; }
+        Nav.NavigateTo("/navigate");
+    }
+    void Reject() { _timer?.Dispose(); AppState.IncomingOrder = null; Nav.NavigateTo("/dashboard"); }
+    public void Dispose() => _timer?.Dispose();
+}

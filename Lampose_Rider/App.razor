@@ -1,0 +1,45 @@
+﻿@using Blazored.Toast
+@inject Lampose_Rider.Services.AppState AppState
+@using Lampose_Rider.Layout
+<BlazoredToasts />
+
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Not found</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <p role="alert">Sorry, there's nothing at this address.</p>
+        </LayoutView>
+    </NotFound>
+</Router>
+
+@* 
+@inject Lampose_Rider.Services.AppState AppState
+<BlazoredToasts />
+
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        @{
+            var isPublic = routeData.PageType == typeof(Lampose_Rider.Pages.Login)
+            || routeData.PageType == typeof(Lampose_Rider.Pages.OtpVerify)
+            || routeData.PageType == typeof(Lampose_Rider.Pages.Register);
+        }
+        @if (AppState.IsLoggedIn || isPublic)
+        {
+            <RouteView RouteData="@routeData" DefaultLayout="@typeof(Lampose_Rider.Layout.MainLayout)" />
+        }
+        else
+        {
+            <RouteView RouteData="@(new RouteData(typeof(Lampose_Rider.Pages.Login), new Dictionary<string, object?>()))" DefaultLayout="@typeof(Lampose_Rider.Layout.MainLayout)" />
+        }
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(Lampose_Rider.Layout.MainLayout)">
+            <p>Not found.</p>
+        </LayoutView>
+    </NotFound>
+</Router> *@

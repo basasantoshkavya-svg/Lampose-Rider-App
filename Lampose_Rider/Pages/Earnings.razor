@@ -1,0 +1,140 @@
+@page "/earnings"
+@inject AppState AppState
+
+<!-- Green earnings header -->
+<div class="earn-header">
+    <div class="top-bar" style="background:transparent;box-shadow:none;border:none;position:relative;top:auto;padding:0 0 14px;height:auto;">
+        <div class="bar-title" style="color:#16a34a;">Earnings</div>
+       @*  <button style="background:rgb(205 255 205);border:1px solid rgba(255,255,255,.25);border-radius:var(--r-sm);padding:7px 12px;color:#1ab051;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;">
+            <i class="bi bi-download"></i>Statement
+        </button> *@
+    </div>
+    <div class="text-center" style="position:relative;z-index:1;">
+        <div class="earnings-strip-label" style="justify-content:center;">
+            <i class="bi bi-calendar3"></i>Total This Month
+        </div>
+        <div class="font-head fw-900" style="font-size:38px;color:#16a34a;letter-spacing:-1px;">&#8377;@AppState.Rider.MonthEarnings</div>
+        <div class="earnings-strip-delta" style="justify-content:center;">
+            <i class="bi bi-arrow-up-circle-fill" style="color:#16a34a;"></i>23% more than last month
+        </div>
+    </div>
+</div>
+
+<!-- Wallet card pulled up -->
+<div class="pull-up mb-0">
+    <div class="wallet-card anim-0">
+        <div style="position:relative;z-index:1;">
+            <div class="wallet-balance-label">
+                <i class="bi bi-wallet2"></i>
+                <span style="color: black;">Wallet Balance</span>
+            </div>
+            <div class="wallet-balance-amount" >&#8377;@AppState.Rider.WalletBalance</div>
+            <div class="wallet-payout-note">
+                <i class="bi bi-clock"></i>Next payout: Tomorrow, 9:00 AM
+            </div>
+        </div>
+        <div class="wallet-actions">
+            @foreach (var (ico, lbl) in new[]{ ("bi bi-send","Transfer"), ("bi bi-clock-history","History"), ("bi bi-credit-card","Add Bank") })
+            {
+                <button class="wallet-btn"><i class="@ico"></i>@lbl</button>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="content" style="padding-top:16px;">
+    <!-- Period tabs -->
+    <div class="period-tabs anim-1 mb-12">
+        @foreach (var t in new[]{"Today","This Week","This Month"})
+        {
+            <button class="period-tab @(_period == t ? "active" : "")" @onclick="() => _period = t">@t</button>
+        }
+    </div>
+
+    <!-- Weekly chart -->
+    <div class="card-reg anim-2">
+        <div class="flex justify-between items-center mb-14">
+            <div>
+                <div class="text-xs mb-4" style="color:var(--text-gray);">Weekly Earnings</div>
+                <div class="font-head fw-900 text-xl" style="color: #16a34a;">&#8377;@AppState.Rider.WeekEarnings</div>
+            </div>
+            <div style="font-size:12px;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:4px;">
+                <i class="bi bi-arrow-up-short" style="font-size:16px;"></i>+&#8377;840 vs last week
+            </div>
+        </div>
+        <div class="bars-area">
+            @foreach (var day in AppState.GetWeekData())
+            {
+                var maxA = 1419m;
+                var pct  = (double)(day.Amount / maxA * 100);
+                <div class="bar-col @(day.IsToday ? "active" : "")">
+                    <div class="bar-bg" style="height:80px;">
+                        <div class="bar-fill" style="height:@(pct)%;"></div>
+                    </div>
+                    <div class="bar-day">@day.Label</div>
+                    <div class="bar-amt">&#8377;@day.Amount</div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Breakdown -->
+@*     <div class="section-header anim-3"><div class="section-title">Breakdown</div></div>
+    <div class="breakdown-grid anim-3 mb-12">
+        @foreach (var (ico, lbl, amt, bg, clr) in _breakdown)
+        {
+            <div class="breakdown-box">
+                <div class="breakdown-icon" style="background:@bg;color:@clr;"><i class="@ico" style="font-size:16px;"></i></div>
+                <div class="font-head fw-900" style="font-size:18px;color: #16a34a;">&#8377;@amt</div>
+                <div class="text-xs mt-4" style="color:var(--text-gray);font-weight:600;">@lbl</div>
+            </div>
+        }
+    </div> *@
+
+    <!-- Incentive -->
+@*     <div class="incentive-card anim-3">
+        <div class="level-card-icon">
+            <i class="bi bi-bullseye" style="font-size:22px;color: #15803d;"></i>
+        </div>
+        <div style="flex:1;">
+            <div class="font-head fw-800" style="font-size:14px;">Daily Target</div>
+            <div style="font-size:11px;opacity:.8;margin-top:2px;color: black;">Complete 18 orders &rarr; Earn &#8377;500 bonus</div>
+            <div class="incentive-bar"><div class="incentive-fill" style="width:78%;"></div></div>
+            <div style="font-size:10px;opacity:.65;margin-top:4px;color: black;">14/18 orders completed</div>
+        </div>
+        <div class="incentive-bonus">+&#8377;500</div>
+    </div> *@
+
+    <!-- Transactions -->
+ @*    <div class="section-header anim-4"><div class="section-title">Recent Transactions</div><button class="section-link">View All</button></div>
+    <div class="card-reg p-0 anim-4 overflow-hidden">
+        @foreach (var txn in AppState.GetTransactions())
+        {
+            <div class="txn-row">
+                <div class="txn-icon-box" style="background:@txn.IconBg;">
+                    <i class="@txn.Icon" style="font-size:17px;color:@(txn.IsCredit ? "var(--primary)" : "var(--red)");"></i>
+                </div>
+                <div style="flex:1;">
+                    <div class="txn-title">@txn.Title</div>
+                    <div class="txn-subtitle">@txn.Subtitle</div>
+                </div>
+                <div class="txn-amount @(txn.IsCredit ? "credit" : "debit")">
+                    @(txn.IsCredit ? "+" : "-")&#8377;@txn.Amount
+                </div>
+            </div>
+        }
+    </div> *@
+</div>
+
+<BottomNav />
+
+@code {
+    string _period = "This Week";
+
+    (string, string, decimal, string, string)[] _breakdown = {
+        ("bi bi-bicycle",        "Base Fare",    5460, "var(--primary-light)", "var(--primary)"),
+        ("bi bi-lightning-fill", "Surge Bonus",  820,  "var(--blue-light)",    "var(--blue)"),
+        ("bi bi-bullseye",       "Incentives",   360,  "var(--accent-light)",  "var(--primary-dark)"),
+        ("bi bi-star-fill",      "Tips",         200,  "var(--amber-light)",   "var(--amber)"),
+    };
+}

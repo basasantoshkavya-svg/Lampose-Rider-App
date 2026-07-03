@@ -1,0 +1,693 @@
+﻿@page "/navigate{OrderParaId}"
+@inject NavigationManager Nav
+@inject AppState AppState
+
+<!-- Full-screen green map -->
+@* <div class="nav-map-bg">
+    <div class="nav-map-grid"></div>
+
+    <!-- Horizontal roads -->
+    <div class="nav-road-h" style="top:50%;"></div>
+    <div class="nav-road-h" style="top:34%;"></div>
+
+    <!-- Vertical roads -->
+    <div class="nav-road-v" style="left:30%;"></div>
+    <div class="nav-road-v" style="left:65%;"></div>
+
+    <!-- Route line -->
+    <div class="nav-route-line" style="left:29%;top:47%;width:40%;transform:rotate(-10deg);transform-origin:left center;"></div>
+
+    <!-- Pickup marker -->
+    <div style="position:absolute;left:27%;top:36%;transform:translate(-50%,-100%);">
+        <div class="nav-marker pickup">
+            <i class="bi bi-shop"></i>
+        </div>
+    </div>
+
+    <!-- Delivery marker -->
+    <div style="position:absolute;right:24%;top:28%;transform:translate(50%,-100%);">
+        <div class="nav-marker drop">
+            <i class="bi bi-house-fill"></i>
+        </div>
+    </div>
+
+    <!-- Rider -->
+    <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;">
+        <div class="map-rider-dot">
+            <i class="bi bi-bicycle"></i>
+        </div>
+    </div>
+</div> *@
+@* <iframe src="https://www.google.com/maps?q=17.6868,83.2185&z=15&output=embed" style="width:100%;height: 70vh;">
+</iframe> *@
+
+<div class="delivery-map-card">
+
+  @*   @if (OrderMasterVm.ORDER_STATUS == 41
+        && CurrentLatitude > 0
+        && CurrentLongitude > 0)
+    {
+        <img class="delivery-map-img map-size"
+             src="@BuildMapUrl(
+                                    CurrentLatitude,
+                                    CurrentLongitude,
+                                    Convert.ToDecimal(RestaurantViewModels.Latitude),
+                                    Convert.ToDecimal(RestaurantViewModels.Longitude),
+                                    "shopping-bag",
+                                    "%2316a34a")" />
+        }
+
+    @if (OrderMasterVm.ORDER_STATUS == 16
+        && CurrentLatitude > 0
+        && CurrentLongitude > 0)
+    {
+        <img class="delivery-map-img map-size"
+             src="@BuildMapUrl(
+                           CurrentLatitude,
+                           CurrentLongitude,
+                           Convert.ToDecimal(OrderMasterVm.LATITUDE),
+                           Convert.ToDecimal(OrderMasterVm.LONGITUDE),
+                           "home",
+                           "%23ef4444")" />
+        } *@
+
+    @if (OrderMasterVm.ORDER_STATUS == 41
+        && CurrentLatitude != 0
+        && CurrentLongitude != 0
+        && RestaurantViewModels.Latitude != null
+        && RestaurantViewModels.Longitude != null)
+    {
+        <iframe class="map-frame"
+                src="@RestaurantMapUrl"
+                allowfullscreen>
+        </iframe>
+    }
+    @if (OrderMasterVm.ORDER_STATUS == 44 || OrderMasterVm.ORDER_STATUS == 46
+        && CurrentLatitude != 0
+        && CurrentLongitude != 0)
+    {
+        <iframe class="map-frame"
+                src="@($"https://www.google.com/maps/embed/v1/place?key=AIzaSyBObtqF_9p-InzTEGXA-r98gbOU5CU65Cc&q={CurrentLatitude},{CurrentLongitude}&zoom=16")"
+                allowfullscreen>
+        </iframe>
+    }
+
+    @if (OrderMasterVm.ORDER_STATUS == 16
+        && CurrentLatitude != 0
+        && CurrentLongitude != 0
+        && useraddressvm.LATITUDE != null
+        && useraddressvm.LONGITUDE != null)
+    {
+        <iframe class="map-frame"
+                src="@CustomerMapUrl"
+                allowfullscreen>
+        </iframe>
+    }
+
+
+  @*   <div class="map-live-badge">
+        <span class="live-dot"></span>
+        Live Tracking
+    </div> *@
+
+</div>
+
+<!-- Direction bar -->
+@* <div class="nav-direction-bar">
+    <div class="nav-direction-bar-inner">
+        <div class="nav-direction-icon">
+            <i class="bi bi-arrow-return-right"></i>
+        </div>
+        <div class="nav-direction-text">
+            <div class="instruction">Turn right at Main Road</div>
+            <div class="restaurant-name">@(RestaurantViewModels.RESTAURANT_NAME)</div>
+        </div>
+        <div class="nav-eta">
+            <div class="eta-minutes">6 min</div>
+            <div class="eta-km">1.4 km</div>
+        </div>
+    </div>
+</div> *@
+
+<!-- Bottom panel -->
+<div class="nav-bottom-panel">
+    <div class="nav-bottom-panel-inner">
+        <div class="flex items-center justify-between mb-14">
+            <div>
+                <div class="nav-order-title">Order #@(OrderMasterVm.ORDER_ID)</div>
+                <div class="nav-order-route">@(RestaurantViewModels.RESTAURANT_NAME) &rarr; @(OrderMasterVm.UserName)</div>
+            </div>
+            @*  <div class="fw-800 text-primary-r font-head" style="font-size:18px;">&#8377;@(_order?.RiderEarnings)</div> *@
+        </div>
+
+        <!-- Steps -->
+     @*    <div class="steps mb-14">
+            <div class="step-node">
+                <div class="step-circle done"><i class="bi bi-check-lg"></i></div>
+                <div class="step-lbl">Accepted</div>
+            </div>
+            <div class="step-line @(_step >= 1 ? "done" : "")"></div>
+            <div class="step-node">
+                <div class="step-circle @(_step == 1 ? "active" : _step > 1 ? "done" : "")">
+                    @if (_step > 1)
+                    {
+                        <i class="bi bi-check-lg"></i>
+                    }
+                    else
+                    {
+
+                        <span>2</span>
+                    }
+                </div>
+                <div class="step-lbl @(_step == 1 ? "active" : "")">Arrived</div>
+            </div>
+            <div class="step-line @(_step >= 2 ? "done" : "")"></div>
+            <div class="step-node">
+                <div class="step-circle @(_step == 2 ? "active" : _step > 2 ? "done" : "")">
+                    @if (_step > 2)
+                    {
+                        <i class="bi bi-check-lg"></i>
+                    }
+                    else
+                    {
+
+                        <span>3</span>
+                    }
+                </div>
+                <div class="step-lbl @(_step == 2 ? "active" : "")">Picked Up</div>
+            </div>
+
+            <div class="step-line @(_step >= 3 ? "done" : "")"></div>
+            <div class="step-node">
+                <div class="step-circle @(_step == 3 ? "active" : _step > 3 ? "done" : "")">
+                    @if (_step > 3)
+                    {
+                        <i class="bi bi-check-lg"></i>
+                    }
+                    else
+                    {
+
+                        <span>4</span>
+                    }
+                </div>
+                <div class="step-lbl @(_step == 3 ? "active" : "")"> Reached</div>
+            </div>
+
+            <div class="step-line @(_step >= 4 ? "done" : "")"></div>
+            <div class="step-node">
+                <div class="step-circle @(_step == 4 ? "active" : "")"><span>5</span></div>
+                <div class="step-lbl @(_step == 4 ? "active" : "")">Delivered</div>
+            </div>
+        </div> *@
+
+        @{
+            _step = OrderMasterVm.ORDER_STATUS switch
+            {
+                41 => 0, // Accepted
+                44 => 1, // Arrived
+                16 => 2, // Picked Up
+                46 => 3, // Reached
+                17 => 4, // Delivered
+                _ => 0
+            };
+        }
+
+        <div class="steps mb-14">
+
+            <!-- Accepted -->
+            <div class="step-node">
+
+                <div class="step-circle @( _step >= 0 ? "done" : "" )">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+
+                <div class="step-lbl @( _step == 0 ? "active" : "" )">
+                    Accepted
+                </div>
+
+            </div>
+
+            <div class="step-line @(_step >= 1 ? "done" : "")"></div>
+
+            <!-- Arrived -->
+            <div class="step-node">
+
+                <div class="step-circle @(_step == 1 ? "active" : _step > 1 ? "done" : "")">
+
+                    @if (_step > 1)
+                    {
+                        <i class="bi bi-check-lg"></i>
+                    }
+                    else
+                    {
+                        <span>2</span>
+                    }
+
+                </div>
+
+                <div class="step-lbl @(_step == 1 ? "active" : "")">
+                    Arrived
+                </div>
+
+            </div>
+
+            <div class="step-line @(_step >= 2 ? "done" : "")"></div>
+
+            <!-- Picked Up -->
+            <div class="step-node">
+
+                <div class="step-circle @(_step == 2 ? "active" : _step > 2 ? "done" : "")">
+
+                    @if (_step > 2)
+                    {
+                        <i class="bi bi-check-lg"></i>
+                    }
+                    else
+                    {
+                        <span>3</span>
+                    }
+
+                </div>
+
+                <div class="step-lbl @(_step == 2 ? "active" : "")">
+                    Picked Up
+                </div>
+
+            </div>
+
+            <div class="step-line @(_step >= 3 ? "done" : "")"></div>
+
+            <!-- Reached -->
+            <div class="step-node">
+
+                <div class="step-circle @(_step == 3 ? "active" : _step > 3 ? "done" : "")">
+
+                    @if (_step > 3)
+                    {
+                        <i class="bi bi-check-lg"></i>
+                    }
+                    else
+                    {
+                        <span>4</span>
+                    }
+
+                </div>
+
+                <div class="step-lbl @(_step == 3 ? "active" : "")">
+                    Reached
+                </div>
+
+            </div>
+
+            <div class="step-line @(_step >= 4 ? "done" : "")"></div>
+
+            <!-- Delivered -->
+            <div class="step-node">
+
+                <div class="step-circle @(_step == 4 ? "active" : " ")">
+
+                    @if (_step >= 4)
+                    {
+                        <i class="bi bi-check-lg"></i>
+                    }
+                    else
+                    {
+                        <span>5</span>
+                    }
+
+                </div>
+
+                <div class="step-lbl @(_step == 4 ? "active" : "")">
+                    Delivered
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Addresses -->
+        @if (OrderMasterVm.ORDER_STATUS == 41)
+        {
+            <div class="nav-address-row mb-8">
+                <div class="nav-dot-pickup"></div>
+                <div style="flex:1;">
+                    <div class="fw-700 text-sm">@RestaurantViewModels.RESTAURANT_NAME</div>
+                    <div class="text-xs" style="color:var(--text-gray);">@RestaurantViewModels.AddressLine1</div>
+                </div>
+                <span class="badge-rider badge-warning">Pickup</span>
+            </div>
+        }
+        @if (OrderMasterVm.ORDER_STATUS == 44)
+        {
+    @foreach (var items in GridData)
+    {
+            <div class="mb-4">
+                @* <div class="section-title">User Details</div> *@
+                <div class="info-box">
+
+
+                    <div class="side-list-head" data-bs-toggle="collapse"
+                         data-bs-target="#demo-@items.ORDER_ID" @onclick="@(() => OrderItemList(items.ORDER_ID))">
+                        <span><i class="bi bi-backpack4-fill me-1"></i> Details</span>
+
+                        <div class="d-flex gap-2">
+                            <label class="">@items.OItemsCount Items</label>
+                            <i class="bi bi-chevron-down">
+
+
+                            </i>
+                        </div>
+
+                    </div>
+
+
+
+                    <div id="demo-@items.ORDER_ID" class="collapse">
+
+                        @foreach (var item in OrderItmLst.Where(x => x.ORDER_ID == items.ORDER_ID))
+                        {
+                            <div class="item-card">
+                                <div class="item-header">
+                                    <span class="item-name">
+                                        <span class="veg-dot"></span>
+                                        <span class="qty-badge">@item.QUANTITY x</span>
+                                        @item.ITEM_NAME
+                                    </span>
+
+                                  @*   <span class="item-price">₹@item.ITEM_PRICE</span> *@
+                                        <span class="item-price">&#x20B9; @item.ITEM_PRICE</span>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+            }
+        }
+
+
+        @if (OrderMasterVm.ORDER_STATUS == 16)
+        {
+            <div class="nav-address-row mb-12">
+                <div class="nav-dot-drop"></div>
+                <div style="flex:1;">
+                    <div class="fw-700 text-sm">@UserVM.UserName</div>
+                    <div class="text-xs" style="color:var(--text-gray);">@useraddressvm.AREA </div>
+                </div>
+                <span class="badge-rider badge-info">Drop</span>
+            </div>
+        }
+
+        <!-- Contact -->
+       @*  <div class="flex gap-8 mb-10">
+            @foreach (var (ico, lbl) in new[] {
+                        ("bi bi-telephone", "Call" ),
+                        ("bi bi-headset", "Support" ),
+                        ("bi bi-map","Navigate")
+                        })
+            {
+                <button class="nav-contact-btn"
+                        @onclick="OpenNavigation">
+                    <i class="@ico"></i>@lbl
+                </button>
+            }
+        </div> *@
+
+        <div class="flex gap-8 mb-10">
+
+            @if (OrderMasterVm.ORDER_STATUS == 16)
+            {
+                <button class="nav-contact-btn"
+                        @onclick="CallCustomer">
+                    <i class="bi bi-telephone"></i>Call
+                </button>
+            }
+
+            <button class="nav-contact-btn">
+                <i class="bi bi-headset"></i>Support
+            </button>
+            @if (OrderMasterVm.ORDER_STATUS == 41 || OrderMasterVm.ORDER_STATUS == 16)
+            {
+                <button class="nav-contact-btn"
+                @onclick="OpenNavigation">
+                <i class="bi bi-map"></i>Navigate
+            </button>
+            }
+        </div>
+
+
+        @*     @if (_step < 2)
+        {
+            <div class="nav-action-grid">
+                <button class="btn-nav-arrived" @onclick='() => _step = Math.Max(_step, 1)'>
+                    <i class="bi bi-geo-alt-fill"></i>Arrived
+                </button>
+                <button class="btn-nav-picked" @onclick='() => _step = 2'>
+                    <i class="bi bi-bag-check-fill"></i>Picked Up
+                </button>
+            </div>
+        } *@
+        @if (OrderMasterVm.ORDER_STATUS == 41)
+        {
+            <button class="btn-nav-delivered" @onclick="@(() => HandleSumbit(OrderMasterVm.ORDER_CODE, 44, OrderMasterVm.ORDER_ID,0))">
+                <i class="bi bi-check2-circle"></i>  Reached Restaurent
+            </button>
+        }
+        @if (OrderMasterVm.ORDER_STATUS == 44)
+        {
+            <button class="btn-nav-delivered" @onclick="@(() => HandleSumbit(OrderMasterVm.ORDER_CODE, 16, OrderMasterVm.ORDER_ID,0))">
+                <i class="bi bi-check2-circle"></i>Order Picked Up
+            </button>
+        }
+        @if (OrderMasterVm.ORDER_STATUS == 16)
+        {
+            <button class="btn-nav-delivered" @onclick="@(() => HandleSumbit(OrderMasterVm.ORDER_CODE, 46, OrderMasterVm.ORDER_ID,0))">
+                <i class="bi bi-check2-circle"></i>Reached Customer location
+            </button>
+        }
+        @if (OrderMasterVm.ORDER_STATUS == 46)
+        {
+            <button class="btn-nav-delivered" @onclick="@(() => HandleSumbit(OrderMasterVm.ORDER_CODE, 17, OrderMasterVm.ORDER_ID , 1))">
+                <i class="bi bi-check2-circle"></i>Mark as Delivered
+            </button>
+        }
+    </div>
+</div>
+
+
+@* @if (showChat)
+{
+    <div class="chat-overlay" @onclick="CloseChat"></div>
+
+    <div class="chat-popup">
+
+        <div class="header">
+            <button class="back-btn" @onclick="CloseChat">
+              
+                <i class="bi bi-chevron-left text-black"></i>
+            </button>
+
+            <div class="header-avatar">RS</div>
+
+            <div class="header-info">
+                <div class="header-name">Ravi Sharma</div>
+                <div class="header-status">Online</div>
+            </div>
+            <button class="header-call">
+                <i class="bi bi-telephone-fill"></i>
+            </button>
+        </div>
+
+        <div class="chat-body">
+            <div class="msg-row">
+                <div class="msg-mini-avatar">RS</div>
+                <div class="bubble-wrap">
+                    <div class="bubble them">Hi, how far are you?</div>
+                </div>
+            </div>
+
+            <div class="msg-row me">
+                <div class="bubble-wrap">
+                    <div class="bubble me">On the way, 6 mins.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-replies">
+            <button class="quick-pill" onclick="sendQuick(this)">On my way</button>
+            <button class="quick-pill" onclick="sendQuick(this)">Almost there</button>
+            <button class="quick-pill" onclick="sendQuick(this)">Wait outside</button>
+        </div>
+        <div class="input-bar">
+            <input type="file" id="fileInput" hidden>
+
+            <button class="attach-btn" >
+                <i class="fa-solid fa-paperclip" for="fileInput"></i>
+            </button>
+            <input class="msg-input" placeholder="Type message..." />
+            <button class="send-btn">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+
+    </div>
+}
+ *@
+
+
+
+
+
+@* @code {
+    Order? _order;
+    int _step = 0;
+    protected override void OnInitialized() => _order = AppState.ActiveOrder ?? AppState.GetActiveOrder();
+    void HandleAction(string action)
+    {
+        if (action == "Message")
+        {
+            OpenChat();
+        }
+    }
+    bool showChat = false;
+
+    void OpenChat()
+    {
+        showChat = true;
+
+    }
+
+    void CloseChat()
+    {
+        showChat = false;
+    }
+} *@
+
+<style>
+
+    .delivery-map-card {
+        position: relative;
+        width: 100%;
+        height: 100% !important;
+        min-height: 320px;
+        overflow: hidden;
+        background: #edf7ee;
+    }
+
+    .delivery-map-img {
+        width: 100%;
+        height: 53vh !important;
+        object-fit: cover;
+        display: block;
+    }
+
+
+
+    .map-point {
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 22px;
+        z-index: 3;
+        box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+
+    .rider-point {
+        left: 70px;
+        bottom: 70px;
+        background: #1e293b;
+    }
+
+    .restaurant-point {
+        right: 55px;
+        top: 70px;
+        background: #16a34a;
+    }
+
+    .customer-point {
+        right: 55px;
+        top: 70px;
+        background: #ef4444;
+    }
+
+    .map-overlay-top {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 4;
+    }
+
+    .map-chip-live {
+        background: #16a34a;
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 8px 24px rgba(22,163,74,.25);
+    }
+
+  /*   .map-live-badge {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        z-index: 99;
+        background: #16a34a;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 10px 24px rgba(22,163,74,.25);
+    } */
+
+  /*   .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fff;
+    } */
+
+    .map-loading {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #16a34a;
+        font-weight: 700;
+        font-size: 18px;
+    }
+ /*   .map-size{
+    height:53vh;
+    width:100%;
+    object-fit:cover;
+} */
+
+    .map-size {
+        height: 53vh;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .map-frame {
+        width: 100%;
+        height: 53vh;
+        border: none;
+        border-radius: 0 0 24px 24px;
+    }
+</style>

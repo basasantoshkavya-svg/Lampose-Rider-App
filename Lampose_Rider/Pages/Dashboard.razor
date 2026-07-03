@@ -1,0 +1,165 @@
+@page "/dashboard"
+
+<!-- Top bar -->
+<div class="top-bar">
+    <div class="logo">
+        <div class="logo-icon"><i class="bi bi-bicycle" style="font-size:18px;"></i></div>
+        <div class="logo-text">Lam<span>Pose</span></div>
+    </div>
+    @* <div class="flex items-center gap-8">
+        <span class="badge-rider @(AppState.IsOnline ? "badge-online" : "badge-neutral")">
+            <span class="pulse-dot" style="width:6px;height:6px;"></span>
+            @(AppState.IsOnline ? "Online" : "Offline")
+        </span>
+        <button class="btn-icon" style="position:relative;">
+            <i class="bi bi-bell"></i>
+            <span class="nav-badge">2</span>
+        </button>
+    </div> *@
+
+
+    <div class="flex items-center gap-8">
+
+        <span class="badge-rider @(RiderLoginVm.Online_Offline_Status == 1 ? "badge-online" : "badge-neutral")"
+              style="cursor:pointer;"
+              @onclick="RiderLoginSave">
+
+            <span class="pulse-dot" style="width:6px;height:6px;"></span>
+
+            @(RiderLoginVm.Online_Offline_Status == 1 ? "Online" : "Offline")
+
+        </span>
+
+        <button class="btn-icon" style="position:relative;">
+            <i class="bi bi-bell"></i>
+            <span class="nav-badge">2</span>
+        </button>
+
+    </div>
+</div>
+
+<div class="content">
+    <!-- Greeting row -->
+    <div class="flex items-center justify-between mb-14 anim-0">
+        <div>
+           @*  <div class="greeting-label">Good Morning</div> *@
+            <div class="greeting-name">@(UserVM?.UserName ?? "")</div>
+        </div>
+        <div class="avatar avatar-sm fw-900">
+            @(string.IsNullOrWhiteSpace(UserVM?.UserName)
+                        ? "U"
+                        : UserVM.UserName[0].ToString())
+        </div>
+    </div>
+
+    <!-- Online/Offline toggle card -->
+    <div class="online-card anim-1 mb-14">
+        <div class="online-card-deco"></div>
+
+        <div class="flex items-center justify-between mb-10">
+
+            <div>
+                <div class="online-card-title">
+                    @(RiderLoginVm.Online_Offline_Status == 1
+                                        ? "You are Online"
+                                        : "Go Online")
+                </div>
+
+                <div class="online-card-subtitle">
+                    @(RiderLoginVm.Online_Offline_Status == 1
+                                        ? "Accepting new orders now"
+                                        : "Tap to start accepting orders")
+                </div>
+            </div>
+
+            <button class="toggle @(RiderLoginVm.Online_Offline_Status == 1 ? "on" : "")"
+                    @onclick="RiderLoginSave">
+
+                <div class="toggle-knob"></div>
+
+            </button>
+
+        </div>
+
+        <div class="status-banner @(RiderLoginVm.Online_Offline_Status == 1 ? "on" : "off")">
+
+            <span class="pulse-dot" style="width:6px;height:6px;"></span>
+
+            @(RiderLoginVm.Online_Offline_Status == 1
+                        ? "Active — Accepting Orders"
+                        : "Inactive — Not Accepting")
+
+        </div>
+    </div>
+
+    <!-- Map placeholder -->
+ @*    <div class="map-ph anim-2 mb-14" style="height:195px;">
+        <iframe src="https://www.google.com/maps?q=17.6868,83.2185&z=15&output=embed" style="width: 100%;height: 30vh;opacity: 0.9;">
+        </iframe>
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;">
+            <div class="map-rider-dot">
+                <i class="bi bi-bicycle"></i>
+            </div>
+        </div>
+        <div class="map-chip">
+            <i class="bi bi-geo-alt-fill" style="color:var(--primary);font-size:18px;flex-shrink:0;"></i>
+            <div style="flex:1;">
+                <div class="fw-700 text-sm">Banjara Hills, Hyderabad</div>
+                <div class="text-xs text-muted">6 restaurants nearby &middot; Active zone</div>
+            </div>
+            <span class="badge-rider badge-success">Hot Zone</span>
+        </div>
+    </div>
+ *@
+    <!-- Earnings strip -->
+    <div class="earnings-strip anim-2 mb-14">
+        <div>
+            <div class="earnings-strip-label">
+                <i class="bi bi-sun-fill"></i>Today's Earnings
+            </div>
+            <div class="earnings-strip-amount">&#8377; 0 TodayEarnings</div>
+            <div class="earnings-strip-delta">
+                <i class="bi bi-arrow-up-circle-fill"></i> &#8377;120 more than yesterday
+            </div>
+        </div>
+        <div class="earnings-strip-icon-box">
+            <i class="bi bi-wallet2"></i>
+        </div>
+    </div>
+
+    <!-- Stats -->
+@*     <div class="stat-grid anim-3 mb-14">
+        <div class="stat-box" style="border-color:var(--border-mid);">
+            <div class="stat-val text-primary-r">@AppState.Rider.TodayOrders</div>
+            <div class="stat-lbl">Orders</div>
+        </div>
+        <div class="stat-box" style="border-color:var(--border-mid);">
+            <div class="stat-val" style="color:var(--amber);">@AppState.Rider.Rating <i class="bi bi-star-fill" style="font-size:13px;"></i></div>
+            <div class="stat-lbl">Rating</div>
+        </div>
+        <div class="stat-box" style="border-color:var(--border-mid);">
+            <div class="stat-val text-primary-r">@AppState.Rider.TodayDistance</div>
+            <div class="stat-lbl">Km Today</div>
+        </div>
+    </div> *@
+
+    <!-- Active Orders header -->
+    @* <div class="section-header anim-3">
+        <div class="section-title">Active Orders</div>
+        <span class="badge-rider badge-success" style="font-size:10px;display:flex;align-items:center;gap:4px;">
+            <span class="pulse-dot" style="width:6px;height:6px;"></span>Live
+        </span>
+    </div>
+ *@
+    @if (RiderVm.OrderId > 0)
+    {
+    <div class="order-card anim-3" @onclick=OpenNavigationPage>
+           
+            <button class="btn btn-accent mt-10" style="padding:10px;" >
+                <i class="bi bi-map"></i>Navigate to Restaurant
+            </button>
+        </div>
+    }
+</div>
+
+<BottomNav />

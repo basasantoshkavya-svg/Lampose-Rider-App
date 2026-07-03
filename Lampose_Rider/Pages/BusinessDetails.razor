@@ -1,0 +1,190 @@
+﻿@page "/BusinessDetails"
+
+
+<!-- HEADER -->
+<div class="top-head-row d-flex align-items-center px-3 py-3 border-bottom head page_header">
+    <button class="btn btn-link p-0 text-white" aria-label="Back" @onclick='() => EnableEdit("BackToProfile")'>
+        <i class="fa-solid fa-arrow-left fs-5"></i>
+    </button>
+    <h5 class="w-100 text-center m-0 fw-semibold">Business Details</h5>
+</div>
+
+
+
+<div class="page_content">
+    <!-- PROFILE INFORMATION -->
+    <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0">Profile Details</h6>
+            </div>
+
+            @if (!isUserEdit)
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("user")'>Edit</button>
+            }
+            else
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("")'>Cancel</button>
+                <button class="btn btn-sm edit-btn" @onclick="HandleSumbit">Save</button>
+            }
+
+
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Full Name</label>
+            <input class="form-control soft-input" @bind="@UserVM.UserName" disabled="@(!isUserEdit)" />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Email Address</label>
+            <input class="form-control soft-input" @bind="@UserVM.Email" disabled="@(!isUserEdit)" />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Phone Number</label>
+            <input class="form-control soft-input" @bind="@UserVM.PhoneNumber" disabled="@(!isUserEdit)" />
+        </div>
+
+        @*   <div class="form-group profile-info">
+            <label>Alternate Phone</label>
+            <input class="form-control soft-input" value="+91 98765 43211" disabled />
+        </div> *@
+    </div>
+
+    <!--Location Details -->
+
+    <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0">Location Details</h6>
+            </div>
+
+            <button class="btn btn-sm edit-btn">
+                <i class="fa-solid fa-pen"></i> Edit
+            </button>
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Address</label>
+            <input class="form-control soft-input" value="456, Beach Road, Visakhapatnam" disabled />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>City </label>
+            <input class="form-control soft-input" value="Visakhapatnam" disabled />
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label> State </label>
+            <input class="form-control soft-input" value="Andhra Pradesh" disabled />
+        </div>
+
+        <div class="form-group profile-info">
+            <label>Pin Code </label>
+            <input class="form-control soft-input" value="530001" disabled />
+        </div>
+    </div>
+
+
+
+    <!-- Legal Documents-->
+
+    <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0"> Legal Documents</h6>
+            </div>
+            @if (!isRiderEdit)
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("rider")'>Edit</button>
+            }
+            else
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("")'>Cancel</button>
+                <button class="btn btn-sm edit-btn" @onclick="SaveRider">Save</button>
+            }
+        </div>
+
+        <div class="form-group mb-2 profile-info">
+            <label>Driving Licence Number</label>
+            <input class="form-control soft-input" @bind="@RiderVm.DrivingLicenseNo" disabled="@(!isRiderEdit)" />
+        </div>
+        <div class="form-group mb-2 profile-info">
+            <label>Aadhar Number</label>
+            <input class="form-control soft-input" @bind="@RiderVm.AadhaarNumber" disabled="@(!isRiderEdit)" />
+        </div>
+        <div class="form-group mb-2 profile-info">
+            <label> PAN Card </label>
+            <input class="form-control soft-input" @bind="@RiderVm.PanNumber" disabled="@(!isRiderEdit)" />
+        </div>
+
+
+    </div>
+
+
+
+    <!--Bank Details-->
+
+    <div class="card soft-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle bg-orange">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h6 class="mb-0">Bank Details</h6>
+            </div>
+            <button class="btn btn-sm edit-btn" @onclick="SaveBankDetails">Save</button>
+            @* @if (!isBankEdit)
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("bank")'>Edit</button>
+            }
+            else
+            {
+                <button class="btn btn-sm edit-btn" @onclick='() => EnableEdit("")'>Cancel</button>
+                <button class="btn btn-sm edit-btn" @onclick="SaveBankDetails">Save</button>
+            } *@
+        </div>
+        <div class="form-group profile-info">
+            <label>Bank Holder Name</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.ACCOUNT_HOLDER_NAME" />
+        </div>
+        <div class="form-group profile-info">
+            <label>Bank Name</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.BANK_NAME" />
+        </div>
+        <div class="form-group profile-info">
+            <label>Bank Account Number</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.ACCOUNT_NUMBER"  />
+        </div>
+        <div class="form-group profile-info">
+            <label>Conform Bank Account Number</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.ACCOUNT_NUMBER"  />
+        </div>
+        <div class="form-group profile-info">
+            <label>IFSC Code</label>
+            <input class="form-control soft-input" @bind="@bankdetailvm.IFSC_CODE" disabled="@(!isBankEdit)" />
+        </div>
+    </div>
+
+
+
+    
+
+</div>
+
+<style>
+    .page_content {
+        padding: 65px 15px 80px 15px;
+    }
+</style>

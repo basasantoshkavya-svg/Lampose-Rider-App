@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <parameter name="IIS Web Application Name" description="" value="sampath2025-001-subsite32" tags="IisApp">
+    <parameterEntry kind="ProviderPath" scope="IisApp" match="^C:\\APPLICATIONS\\Lampose\\This\ Is\ Final\\Rider\\Lampose_Rider\\Lampose_Rider\\obj\\Release\\net8\.0\\browser-wasm\\PubTmp\\Out\\$" />
+  </parameter>
+</parameters>

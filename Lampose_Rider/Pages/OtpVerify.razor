@@ -1,0 +1,96 @@
+@page "/otp/{ParaId?}"
+
+<div class="page-shell">
+
+    <!-- Green header -->
+    <div class="hero-header--short">
+        <div class="hero-circle-tl"></div>
+        <div class="hero-circle-br"></div>
+
+        <div class="anim-0" style="position:relative;z-index:1;">
+            <div style="width:76px;height:76px;background:white;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;border:2px solid rgba(255,255,255,.25);">
+                <i class="bi bi-phone-vibrate" style="font-size:36px;color:#16a34a;"></i>
+            </div>
+            <div class="pull-up-title" style="color:black;font-size:24px;text-align:center;">Verify Mobile</div>
+            <div style="font-size:13px;color:black;text-align:center;">Code sent to <strong>+91 @loginViewModels.PhoneNumber</strong></div>
+        </div>
+
+        <!-- Animated dots -->
+        <div class="flex justify-center gap-8 mt-14 anim-1" style="position:relative;z-index:1;">
+            @for (int i = 0; i < 3; i++)
+            {
+                <div style="width:8px;height:8px;border-radius:50%;background:rgb(134 239 172);animation:pulseDot @(1.2 + i * 0.2)s ease-in-out infinite;"></div>
+            }
+        </div>
+    </div>
+
+    <!-- Card pulled up -->
+    <div class="pull-up-card--otp">
+        <div class="sheet-pill"></div>
+        <div class="pull-up-title anim-1">Enter 6-digit OTP</div>
+        <div class="pull-up-subtitle anim-1 mb-20">Check your SMS inbox</div>
+
+        <div class="otp-row mb-10 anim-2">
+          @*   @for (int i = 0; i < 6; i++)
+            {
+                int idx = i;
+                <input class="otp-box "
+                       type="text" maxlength="1"
+                       />
+            } *@
+
+
+
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp1"
+                   @oninput="(e) => Input(e, 1)"
+                   @ref="otpBox1" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp2"
+                   @oninput="(e) => Input(e, 2)"
+                   @ref="otpBox2" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp3"
+                   @oninput="(e) => Input(e, 3)"
+                   @ref="otpBox3" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp4"
+                   @oninput="(e) => Input(e, 4)"
+                   @ref="otpBox4" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp5"
+                   @oninput="(e) => Input(e, 5)"
+                   @ref="otpBox5" />
+            <input type="number" maxlength="1" class="form-control text-center"
+                   @bind="otp6"
+                   @oninput="(e) => Input(e, 6)"
+                   @ref="otpBox6" />
+
+
+
+        </div>
+
+        
+
+        <div class="otp-resend-row anim-2">
+            @* <span class="otp-timer-text">
+                <i class="bi bi-clock"></i>
+                @(_seconds > 0 ? $"Resend in 0:{_seconds:D2}" : "Code expired")
+            </span> *@
+            <button class="otp-resend-btn" @onclick="HandleSubmit">
+                Resend OTP
+            </button>
+        </div>
+
+        <button class="btn btn-primary anim-3" onclick="@VerifyOTP">
+            <i class="bi bi-check-circle-fill"></i>Verify &amp; Continue
+        </button>
+
+        <div class="legal-note anim-3">
+            By continuing you agree to our
+            <a href="#">Terms</a> &amp;
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+</div>
+

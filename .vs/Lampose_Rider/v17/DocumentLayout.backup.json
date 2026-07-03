@@ -1,0 +1,847 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\navigation.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\navigation.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\dashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\dashboard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\dashboard.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\dashboard.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\navigation.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\navigation.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\ordermasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\ordermasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\iordermasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\iordermasterservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\models\\riderviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\models\\riderviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\bankdetailsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\bankdetailsservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\appstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\appstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\login.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\login.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\register.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\register.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\utilities\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\utilities\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\deliveryconfirm.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\deliveryconfirm.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\loginservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\loginservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\otpverify.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\otpverify.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\riderservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\riderservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\otpverify.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\otpverify.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\firebasestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\firebasestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\riderevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\riderevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\profile.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\shared\\bottomnav.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\shared\\bottomnav.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\wwwroot\\js\\locationpicker.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\wwwroot\\js\\locationpicker.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\riderresponseservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\riderresponseservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\firebaserealtimeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\firebaserealtimeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\deliveryconfirm.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\deliveryconfirm.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\models\\restaurantuserviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\models\\restaurantuserviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\layout\\navmenu.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\layout\\navmenu.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\nuget.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\nuget.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\app.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\wwwroot\\css\\riderstyles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\wwwroot\\css\\riderstyles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\iriderservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\iriderservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\businessdetails.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\businessdetails.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\businessdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\businessdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\ifirebasestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\ifirebasestorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\models\\userdocumentsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\models\\userdocumentsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\earnings.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\earnings.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\orderrequest.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\orderrequest.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\iriderresponseservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\iriderresponseservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\ipaymentservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\ipaymentservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\services\\paymentservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\services\\paymentservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\models\\paymentviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\models\\paymentviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\models\\useraddressviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\models\\useraddressviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|c:\\kavya\\lampose\\lampose rider app\\lampose rider  from teja git\\lampose_rider\\lampose_rider\\pages\\messagescreen.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{24DFCFDD-D6A2-46B0-A538-289CCBDA8F30}|Lampose_Rider\\Lampose_Rider.csproj|solutionrelative:lampose_rider\\pages\\messagescreen.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Dashboard.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Dashboard.razor.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Dashboard.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Dashboard.razor.cs",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Dashboard.razor.cs",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAiwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-02T09:01:22.564Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "OtpVerify.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\OtpVerify.razor.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\OtpVerify.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\OtpVerify.razor.cs",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\OtpVerify.razor.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAYwFwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T12:31:07.503Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AppState.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\AppState.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\AppState.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\AppState.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\AppState.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAAAEMAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T12:59:37.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BankDetailsServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\BankDetailsServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\BankDetailsServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\BankDetailsServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\BankDetailsServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T05:11:42.998Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "RiderViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\RiderViewModels.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Models\\RiderViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\RiderViewModels.cs",
+              "RelativeToolTip": "Lampose_Rider\\Models\\RiderViewModels.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAIAzwDMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T13:04:16.196Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Register.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Register.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Register.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Register.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Register.razor",
+              "ViewState": "AgIAALEAAAAAAAAAAAAAALwAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T12:05:13.384Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Dashboard.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Dashboard.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Dashboard.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Dashboard.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Dashboard.razor",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAC0AAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T10:56:47.644Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Login.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Login.razor.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Login.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Login.razor.cs",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Login.razor.cs",
+              "ViewState": "AgIAAOwAAAAAAAAAAAAWwAIBAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T12:15:23.994Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Lampose_Rider\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAAAKsAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-21T07:40:22.776Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Navigation.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Navigation.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Navigation.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Navigation.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Navigation.razor",
+              "ViewState": "AgIAAEIBAAAAAAAAAAAAAF0BAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T12:01:59.931Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OrderMasterServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\OrderMasterServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\OrderMasterServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\OrderMasterServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\OrderMasterServices.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAqwGoAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T06:35:09.068Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Navigation.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Navigation.razor.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Navigation.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Navigation.razor.cs",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Navigation.razor.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAqwJQBAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T09:01:46.74Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IOrderMasterServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IOrderMasterServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\IOrderMasterServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IOrderMasterServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\IOrderMasterServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-02T07:13:01.521Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Profile.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Profile.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Profile.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Profile.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Profile.razor",
+              "ViewState": "AgIAANQAAAAAAAAAAIAwwPoAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-21T06:27:44.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "OtpVerify.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\OtpVerify.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\OtpVerify.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\OtpVerify.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\OtpVerify.razor",
+              "ViewState": "AgIAADgAAAAAAAAAAAAuwFQAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-21T06:43:08.947Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "FirebaseStorageService.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\FirebaseStorageService.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\FirebaseStorageService.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\FirebaseStorageService.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\FirebaseStorageService.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAYwF4AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T05:50:41.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Login.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Login.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Login.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Login.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Login.razor",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAAAHIAAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-20T12:10:03.31Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "RiderServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\RiderServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\RiderServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\RiderServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\RiderServices.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAAwC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T12:17:34.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LoginServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\LoginServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\LoginServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\LoginServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\LoginServices.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAcwGgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T05:58:43.061Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Register.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Register.razor.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Register.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Register.razor.cs",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Register.razor.cs",
+              "ViewState": "AgIAAMMAAAAAAAAAAAArwNwAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T12:05:18.361Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "JwtHelper.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Utilities\\JwtHelper.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Utilities\\JwtHelper.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Utilities\\JwtHelper.cs",
+              "RelativeToolTip": "Lampose_Rider\\Utilities\\JwtHelper.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAlwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T12:10:38.642Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "RiderEvents.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\RiderEvents.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\RiderEvents.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\RiderEvents.cs",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\RiderEvents.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T09:13:59.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "FirebaseRealtimeService.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\FirebaseRealtimeService.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\FirebaseRealtimeService.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\FirebaseRealtimeService.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\FirebaseRealtimeService.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAjwBYAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-25T10:49:03.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "BottomNav.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Shared\\BottomNav.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Shared\\BottomNav.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Shared\\BottomNav.razor",
+              "RelativeToolTip": "Lampose_Rider\\Shared\\BottomNav.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-05T06:06:31.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "locationPicker.js",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\wwwroot\\Js\\locationPicker.js",
+              "RelativeDocumentMoniker": "Lampose_Rider\\wwwroot\\Js\\locationPicker.js",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\wwwroot\\Js\\locationPicker.js",
+              "RelativeToolTip": "Lampose_Rider\\wwwroot\\Js\\locationPicker.js",
+              "ViewState": "AgIAAGIBAAAAAAAAAAAwwG4BAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-15T05:03:57.326Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "RiderResponseServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\RiderResponseServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\RiderResponseServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\RiderResponseServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\RiderResponseServices.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAWwCwAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T11:54:37.317Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "DeliveryConfirm.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\DeliveryConfirm.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\DeliveryConfirm.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\DeliveryConfirm.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\DeliveryConfirm.razor",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAgwIwAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T08:55:52.159Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MainLayout.razor.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Layout\\MainLayout.razor.css",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Layout\\MainLayout.razor.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Layout\\MainLayout.razor.css",
+              "RelativeToolTip": "Lampose_Rider\\Layout\\MainLayout.razor.css",
+              "ViewState": "AgIAABQAAAAAAAAAAAAkwCwAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-16T08:59:59.456Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Program.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Program.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Program.cs",
+              "RelativeToolTip": "Lampose_Rider\\Program.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T07:08:09.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "Lampose_Rider\\wwwroot\\index.html",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\wwwroot\\index.html",
+              "RelativeToolTip": "Lampose_Rider\\wwwroot\\index.html",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-05-15T05:44:38.736Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "NavMenu.razor.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Layout\\NavMenu.razor.css",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Layout\\NavMenu.razor.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Layout\\NavMenu.razor.css",
+              "RelativeToolTip": "Lampose_Rider\\Layout\\NavMenu.razor.css",
+              "ViewState": "AgIAABoAAAAAAAAAAAAkwEEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-21T09:49:14.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Lampose_Rider\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T12:57:57.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "RestaurantUserViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\RestaurantUserViewModels.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Models\\RestaurantUserViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\RestaurantUserViewModels.cs",
+              "RelativeToolTip": "Lampose_Rider\\Models\\RestaurantUserViewModels.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAzwDAAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-24T14:40:59.177Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "app.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\wwwroot\\css\\app.css",
+              "RelativeDocumentMoniker": "Lampose_Rider\\wwwroot\\css\\app.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\wwwroot\\css\\app.css",
+              "RelativeToolTip": "Lampose_Rider\\wwwroot\\css\\app.css",
+              "ViewState": "AgIAAEEGAAAAAAAAAAAmwFYGAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-14T12:10:56.988Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "NuGet.Config",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\NuGet.Config",
+              "RelativeDocumentMoniker": "Lampose_Rider\\NuGet.Config",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\NuGet.Config",
+              "RelativeToolTip": "Lampose_Rider\\NuGet.Config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-05-21T10:53:13.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "App.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\App.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\App.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\App.razor",
+              "RelativeToolTip": "Lampose_Rider\\App.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-21T09:57:05.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "RiderStyles.css",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\wwwroot\\css\\RiderStyles.css",
+              "RelativeDocumentMoniker": "Lampose_Rider\\wwwroot\\css\\RiderStyles.css",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\wwwroot\\css\\RiderStyles.css",
+              "RelativeToolTip": "Lampose_Rider\\wwwroot\\css\\RiderStyles.css",
+              "ViewState": "AgIAAFQCAAAAAAAAAAAvwHECAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-14T12:10:08.312Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "IRiderServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IRiderServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\IRiderServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IRiderServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\IRiderServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T12:16:32.771Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "BusinessDetails.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\BusinessDetails.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\BusinessDetails.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\BusinessDetails.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\BusinessDetails.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-20T12:05:53.158Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "BusinessDetails.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\BusinessDetails.razor.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\BusinessDetails.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\BusinessDetails.razor.cs",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\BusinessDetails.razor.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAiwKoAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T12:05:59.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Earnings.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Earnings.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\Earnings.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\Earnings.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\Earnings.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-20T05:37:53.057Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "IFirebaseStorageService.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IFirebaseStorageService.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\IFirebaseStorageService.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IFirebaseStorageService.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\IFirebaseStorageService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T05:50:16.758Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "UserDocumentsViewModel.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\UserDocumentsViewModel.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Models\\UserDocumentsViewModel.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\UserDocumentsViewModel.cs",
+              "RelativeToolTip": "Lampose_Rider\\Models\\UserDocumentsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T07:40:01.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "OrderRequest.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\OrderRequest.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\OrderRequest.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\OrderRequest.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\OrderRequest.razor",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAIwGgAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-19T12:38:00.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "IRiderResponseServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IRiderResponseServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\IRiderResponseServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IRiderResponseServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\IRiderResponseServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T11:52:12.94Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "MessageScreen.razor",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\MessageScreen.razor",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\MessageScreen.razor",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\MessageScreen.razor",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\MessageScreen.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-14T12:59:53.529Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DeliveryConfirm.razor.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\DeliveryConfirm.razor.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Pages\\DeliveryConfirm.razor.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Pages\\DeliveryConfirm.razor.cs",
+              "RelativeToolTip": "Lampose_Rider\\Pages\\DeliveryConfirm.razor.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAgwCYAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T08:56:13.564Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "IPaymentServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IPaymentServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\IPaymentServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\IPaymentServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\IPaymentServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T06:32:58.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "PaymentServices.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\PaymentServices.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Services\\PaymentServices.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Services\\PaymentServices.cs",
+              "RelativeToolTip": "Lampose_Rider\\Services\\PaymentServices.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAUwCkAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T06:34:51.834Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "PaymentViewModels.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\PaymentViewModels.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Models\\PaymentViewModels.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\PaymentViewModels.cs",
+              "RelativeToolTip": "Lampose_Rider\\Models\\PaymentViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T06:33:43.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "UserAddressViewModel.cs",
+              "DocumentMoniker": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\UserAddressViewModel.cs",
+              "RelativeDocumentMoniker": "Lampose_Rider\\Models\\UserAddressViewModel.cs",
+              "ToolTip": "C:\\Kavya\\Lampose\\Lampose Rider App\\Lampose Rider  from teja git\\Lampose_Rider\\Lampose_Rider\\Models\\UserAddressViewModel.cs",
+              "RelativeToolTip": "Lampose_Rider\\Models\\UserAddressViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-15T12:17:14.569Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

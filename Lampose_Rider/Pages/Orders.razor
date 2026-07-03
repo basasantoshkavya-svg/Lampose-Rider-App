@@ -1,0 +1,89 @@
+@page "/orders"
+@inject NavigationManager Nav
+@inject AppState AppState
+
+<div class="top-bar">
+    <div class="bar-title">My Orders</div>
+    <span class="badge-rider badge-online" style="font-size:11px;display:flex;align-items:center;gap:4px;">
+        <span class="pulse-dot" style="width:6px;height:6px;"></span>Live
+    </span>
+</div>
+
+<div class="content">
+    @if (AppState.IncomingOrder != null)
+    {
+        <div class="incoming-order-banner anim-0 mb-12" @onclick='() => Nav.NavigateTo("/order-request")'>
+            <div class="flex items-center gap-10">
+                <div class="incoming-bell-icon">
+                    <i class="bi bi-bell-fill"></i>
+                </div>
+                <div style="flex:1;">
+                    <div class="incoming-order-title">New Order Request</div>
+                    <div class="incoming-order-sub">Tap to view &middot; Expires soon</div>
+                </div>
+                <span class="badge-rider badge-success">New</span>
+            </div>
+        </div>
+    }
+
+    @if (AppState.ActiveOrder != null)
+    {
+        var o = AppState.ActiveOrder;
+        <div class="section-header anim-1"><div class="section-title">Active</div></div>
+        <div class="order-card anim-1" @onclick='() => Nav.NavigateTo("/navigate")'>
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-10">
+                    <div class="order-restaurant-icon--sm">
+                        <i class="bi bi-shop"></i>
+                    </div>
+                    <div>
+                        <div class="fw-700 text-sm">@o.RestaurantName</div>
+                        <div class="text-xs mt-4" style="color:var(--text-gray);">@o.DistanceKm km &middot; @o.EstimatedMinutes min</div>
+                    </div>
+                </div>
+                <span class="badge-rider badge-warning">Active</span>
+            </div>
+            <div class="flex justify-between mb-8">
+                <div class="text-xs" style="color:var(--text-gray);">Order #LP@o.Id &middot; @o.Items.Count items</div>
+                <div class="fw-700 text-primary-r text-sm">&#8377;@o.RiderEarnings</div>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:50%;"></div></div>
+        </div>
+    }
+
+    <div class="section-header anim-2"><div class="section-title">Today's History</div></div>
+    @foreach (var (i, order) in _history.Select((o,i) => (i, o)))
+    {
+        <div class="order-card anim-2" style="animation-delay:@(i*0.06)s;">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-10">
+                    <div class="order-history-icon">
+                        <i class="bi bi-bag-check-fill"></i>
+                    </div>
+                    <div>
+                        <div class="fw-700 text-sm">@order.Name</div>
+                        <div class="text-xs mt-4" style="color:var(--text-gray);">@order.Time &middot; @order.Distance</div>
+                    </div>
+                </div>
+                <span class="badge-rider badge-success"><i class="bi bi-check-lg"></i>Done</span>
+            </div>
+            <div class="flex justify-between">
+                <div class="text-xs" style="color:var(--text-gray);">Order #@order.Id &middot; @order.Items items</div>
+                <div class="fw-700 text-primary-r text-sm">+&#8377;@order.Earn</div>
+            </div>
+        </div>
+    }
+</div>
+
+<BottomNav />
+
+@code {
+    record H(string Id, string Name, string Time, string Distance, int Items, decimal Earn);
+    H[] _history = {
+        new("LP4520","Burger Barn","1:30 PM","2.1 km",2,48),
+        new("LP4519","Pizza Palace","12:45 PM","1.8 km",3,62),
+        new("LP4518","Fresh Bowl","11:20 AM","3.2 km",1,54),
+        new("LP4517","Noodle House","10:05 AM","2.8 km",4,76),
+        new("LP4516","Bento Box","9:00 AM","1.5 km",2,44),
+    };
+}

@@ -1,0 +1,269 @@
+@page "/profile"
+@inject NavigationManager Nav
+@inject AppState AppState
+
+<!-- Green header -->
+<div class="profile-header">
+    <div class="hero-circle-tr" style="top:-50px;right:-50px;width:180px;height:180px;"></div>
+    <div class="top-bar" style="background:transparent;box-shadow:none;border:none;position:relative;top:auto;padding:0 0 14px;height:auto;">
+        <div class="bar-title" style="color: #168f43;">My Profile</div>
+        @* <button style="background:rgb(205 255 205);border:1px solid rgba(255,255,255,.25);border-radius:var(--r-sm);padding:7px 12px;color:#1ab051;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;">
+            <i class="bi bi-pencil-fill"></i>Edit
+        </button> *@
+    </div>
+</div>
+
+<!-- Profile card pulled up -->
+<div class="pull-up mb-0">
+    <div class="card-reg card-lg anim-0" style="text-align:center;">
+        <div class="avatar-edit-wrap">
+            <div class="avatar avatar-lg">@userMasterViewModels.UserName</div>
+            <div class="avatar-edit-btn">
+                <i class="bi bi-camera-fill"></i>
+            </div>
+        </div>
+        <div class="profile-name">@userMasterViewModels.UserName </div>
+        <div class="profile-meta">ID: @riderviewmodels.Rider_Id </div>  @* &middot; @riderviewmodels.City  City Zone *@
+
+        @* @if (AppState.Rider.IsKycVerified)
+        {
+            <div class="kyc-badge">
+                <i class="bi bi-patch-check-fill"></i>KYC Verified
+            </div>
+        } *@
+
+       @*  <div class="profile-stats-row">
+            @foreach (var (val, lbl) in new[]{ ($"{AppState.Rider.Rating}", "Rating"), ($"{AppState.Rider.TotalDeliveries}", "Deliveries"), ($"{AppState.Rider.ExperienceMonths} mo", "Experience") })
+            {
+                <div class="profile-stat">
+                    <div class="profile-stat-val">@val</div>
+                    <div class="profile-stat-lbl">@lbl</div>
+                </div>
+            }
+        </div> *@
+    </div>
+</div>
+
+<div class="content" style="padding-top:12px;">
+    <!-- Level -->
+ @*    <div class="level-card anim-1">
+        <div class="level-card-icon">
+            <i class="bi bi-trophy-fill"></i>
+        </div>
+        <div style="flex:1;">
+            <div class="font-head fw-900" style="font-size:15px;">@AppState.Rider.Level Rider</div>
+            <div style="font-size:11px;opacity:.85;margin-top:2px;color: black;">160 orders to reach Platinum</div>
+            <div class="level-bar"><div class="level-fill" style="width:60%;"></div></div>
+        </div>
+        <div class="text-right">
+            <div class="level-progress-text">2,841/3,000</div>
+            <div class="level-progress-pct">60%</div>
+        </div>
+    </div> *@
+
+    <!-- Vehicle -->
+    @* <div class="card-reg anim-2">
+        <div class="flex items-center justify-between mb-12">
+            <div class="section-title">Vehicle Info</div>
+            <span class="badge-rider badge-primary" style="display:flex;align-items:center;gap:5px;">
+                <i class="bi bi-bicycle"></i>@riderviewmodels.DrivingLicenseNo
+            </span>
+        </div>
+        <div class="vehicle-grid">
+            @foreach (var (lbl, val) in new[]{ ("Reg. Number",AppState.Rider.VehicleNumber), ("Model",AppState.Rider.VehicleModel), ("Year","2022"), ("Color","Pearl White") })
+            {
+                <div>
+                    <div class="vehicle-field-label">@lbl</div>
+                    <div class="vehicle-field-val">@val</div>
+                </div>
+            }
+        </div>
+    </div> *@
+
+    <!-- Documents -->
+    @* <div class="card-reg anim-2">
+        <div class="section-title mb-10">Document Status</div>
+        @foreach (var doc in AppState.GetDocuments())
+        {
+            <div class="doc-row">
+                <div class="doc-icon-wrap"><i class="@doc.Icon"></i></div>
+                <div style="flex:1;">
+                    <div class="doc-title">@doc.Name</div>
+                    <div class="doc-sub">@doc.Details</div>
+                </div>
+                @switch (doc.Status)
+                {
+                    case DocumentStatus.Valid:
+                        <span class="badge-rider badge-success"><i class="bi bi-check-lg"></i>Valid</span>
+                        break;
+                    case DocumentStatus.Expiring:
+                        <span class="badge-rider badge-warning"><i class="bi bi-clock"></i>Expiring</span>
+                        break;
+                    default:
+                        <span class="badge-rider badge-danger">Pending</span>
+                        break;
+                }
+            </div>
+        }
+    </div> *@
+
+
+    <div class="list-group settings-list">
+
+        @* <a class="text-decoration-none" href="/AccountSettings">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-orange">👤</div>
+                    <div class="prof-info-item">
+                        <span>Account Settings</span>
+                        <small>Edit profile, change password</small>
+                    </div>
+                </div>
+                <span>›</span>
+            </div>
+        </a> *@
+
+        <a class="text-decoration-none" href="/BusinessDetails">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-red">🛠</div>
+                    <div class="prof-info-item">
+                        <span>Business Details</span>
+                        <small>Update business information</small>
+                    </div>
+                </div>
+
+                <span>›</span>
+            </div>
+        </a>
+
+        @*         <a class="text-decoration-none" href="/Notifications_Settings">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-yellow">🔔</div>
+                    <div class="prof-info-item">
+                        <span>Notification Settings</span>
+                        <small>Manage notification preferences</small>
+                    </div>
+                </div>
+
+                <span>›</span>
+            </div>
+        </a> *@
+
+
+
+        @*   <a class="text-decoration-none" href="/PaymentSettings">
+            <div class="setting-item">
+                <div class="d-flex gap-3">
+                    <div class="prof-info-icon bg-green">💳</div>
+                    <div class="prof-info-item">
+                        <span>Payment Settings</span>
+                        <small>Bank details, payment methods</small>
+                    </div>
+                </div>
+           
+                <span>›</span>
+            </div>
+        </a> *@
+        <div class="setting-item">
+            <div class="d-flex gap-3">
+                <div class="prof-info-icon bg-blue">🛡</div>
+                <div class="prof-info-item">
+                    <span>Privacy & Security</span>
+                    <small>Security settings, privacy policy</small>
+                </div>
+            </div>
+
+            <span>›</span>
+        </div>
+
+        <div class="setting-item">
+            <div class="d-flex gap-3">
+                <div class="prof-info-icon bg-purple">❓</div>
+                <div class="prof-info-item">
+                    <span>Help & Support</span>
+                    <small>FAQs, contact support</small>
+                </div>
+            </div>
+
+            <span>›</span>
+        </div>
+
+        <div class="setting-item">
+            <div class="d-flex gap-3">
+                <div class="prof-info-icon bg-gray">📄</div>
+                <div class="prof-info-item">
+                    <span>Terms & Conditions</span>
+                    <small>Legal documents, policies</small>
+                </div>
+            </div>
+
+            <span>›</span>
+        </div>
+
+        @* <div class="setting-item" @onclick="Logout">
+            <div class="d-flex gap-3">
+                <div class="prof-info-icon bg-gray">📄</div>
+                <div class="prof-info-item">
+                    <span>Logout</span>
+                </div>
+            </div>
+        </div> *@
+
+
+    </div>
+
+    <!-- Settings -->
+    @* <div class="section-title mb-8 anim-3">Settings &amp; More</div>
+    <div class="anim-3 mb-12" style="border-radius:var(--r);overflow:hidden;border:1px solid var(--border);">
+        @foreach (var m in _menu)
+        {
+            <div class="menu-item">
+                <div class="menu-icon-wrap" style="background:@m.Bg;color:@m.Clr;"><i class="@m.Icon"></i></div>
+                <div class="menu-label"><h6>@m.Title</h6><p>@m.Sub</p></div>
+                <i class="bi bi-chevron-right" style="color:var(--text-gray);font-size:13px;"></i>
+            </div>
+        }
+    </div> *@
+
+@*     <div class="app-version-note">LamPose Rider v2.4.1</div> *@
+
+    <button class="btn btn-danger anim-4" @onclick="() => _showLogout = true">
+        <i class="bi bi-box-arrow-right"></i>Logout
+    </button>
+</div>
+
+<BottomNav />
+
+@if (_showLogout)
+{
+    <div class="overlay-bg" @onclick="() => _showLogout = false">
+        <div class="overlay-sheet" @onclick:stopPropagation="true">
+            <div class="sheet-pill"></div>
+            <div class="text-center mb-20">
+                <div class="logout-icon-box">
+                    <i class="bi bi-box-arrow-right"></i>
+                </div>
+                <div class="logout-title">Leaving already?</div>
+                <div class="logout-subtitle">You'll miss ongoing orders and bonuses</div>
+            </div>
+            <button class="btn btn-danger mb-10" @onclick="Logout"><i class="bi bi-box-arrow-right"></i>Yes, Logout</button>
+            <button class="btn btn-ghost" @onclick="() => _showLogout = false"><i class="bi bi-bicycle"></i>Stay &amp; Earn</button>
+        </div>
+    </div>
+}
+
+@code {
+    bool _showLogout = false;
+
+    record MI(string Icon, string Title, string Sub, string Bg, string Clr);
+    MI[] _menu = {
+        new("bi bi-bank2",          "Bank Account",   "HDFC ••••6789 · Primary",  "var(--blue-light)",    "var(--blue)"),
+        new("bi bi-bell-fill",      "Notifications",  "Orders, Payments, Offers", "var(--accent-light)",  "var(--primary)"),
+        new("bi bi-translate",      "Language",       "English (India)",           "var(--amber-light)",   "var(--amber)"),
+        new("bi bi-headset",        "Help & Support", "Chat, Call, FAQ",           "var(--purple-light)",  "var(--purple)"),
+        new("bi bi-star-fill",      "Rate the App",   "Help us improve",           "var(--accent-light)",  "var(--primary-dark)"),
+        new("bi bi-share-fill",     "Refer & Earn",   "Invite · Earn ₹200",       "var(--primary-light)", "var(--primary)"),
+    };
+}

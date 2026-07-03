@@ -1,0 +1,3 @@
+C:\APPLICATIONS\Lampose\This Is Final\Rider\Lampose_Rider\Lampose_Rider\obj\Release\net8.0\browser-wasm\PubTmp\Out\NuGet.Config
+C:\APPLICATIONS\Lampose\This Is Final\Rider\Lampose_Rider\Lampose_Rider\obj\Release\net8.0\browser-wasm\PubTmp\Out\emcc-props.json
+C:\APPLICATIONS\Lampose\This Is Final\Rider\Lampose_Rider\Lampose_Rider\obj\Release\net8.0\browser-wasm\PubTmp\Out\web.config

@@ -1,0 +1,1032 @@
+﻿@using Blazored.LocalStorage
+@using Lampose_Rider.Pages
+@using Lampose_Rider.Utilities
+@inherits LayoutComponentBase
+@inject NavigationManager Nav
+@inject AppState AppState
+
+<div class="page">
+    @* <div class="sidebar">
+        <NavMenu />
+    </div> *@
+
+    <main>
+        @* <div class="top-row px-4">
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        </div> *@
+
+        <article class="">
+            @Body
+
+        </article>
+
+
+    </main>
+</div>
+
+
+@if (IsPopupOpen == true)
+{
+    @foreach (var items in GridData)
+    {
+
+        <div class="order-request-overlay">
+            <div class="order-request-sheet">
+
+                <!-- Header with timer -->
+                <div class="order-request-header">
+                    <div class="flex items-center gap-12">
+                        <!-- Conic timer ring -->
+                        <div class="order-timer-ring"
+                             style="background:conic-gradient(#bbf7d0, rgba(255,255,255,.15) 0%);">
+                            <div class="order-timer-ring-bg"></div>
+                            <div class="order-timer-seconds">@popupSeconds</div>
+                        </div>
+                        <div>
+                            <div class="order-request-heading">New Order Request</div>
+                            <div class="order-request-subheading">Auto-reject if no action taken</div>
+                        </div>
+                    </div>
+                    <span class="badge-rider" style="background:rgba(187,247,208,.25);color:#bbf7d0;border:1px solid rgba(187,247,208,.3);animation:pulseDot 1.4s ease-in-out infinite;">NEW</span>
+                </div>
+
+                <div style="overflow-y:auto;padding:16px 16px 77px;">
+                   @*    <iframe src="https://www.google.com/maps?q=17.6868,83.2185&z=15&output=embed" style="width:100%;height: 30vh;">
+                    </iframe> *@
+
+                    <div class="delivery-map-card">
+
+                        <!-- REAL STATIC MAP -->
+                        <img class="delivery-map-img"
+                             src="@($"https://maps.geoapify.com/v1/staticmap?style=osm-bright-smooth&width=900&height=420&center=lonlat:{items.LONGITUDE},{items.LATITUDE}&zoom=13&apiKey=38d9592c33e24b4b97ec5c76adba90f9")" />
+                        <!-- ROUTE LINE -->
+                        <div class="route-line"></div>
+
+                        <!-- RIDER -->
+                        <div class="map-point rider-point">
+                            <i class="bi bi-bicycle"></i>
+                        </div>
+
+                        <!-- RESTAURANT -->
+                        <div class="map-point restaurant-point">
+                            <i class="bi bi-shop"></i>
+                        </div>
+
+                        <!-- LIVE BADGE -->
+                        <div class="map-overlay-top">
+                            <div class="map-chip-live">
+                                <span class="live-dot"></span>
+                                Live Tracking
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- Restaurant info -->
+                    <div class="card-tint mb-12">
+                        <div class="flex gap-12">
+                            <div class="order-restaurant-icon-lg">
+                                <i class="bi bi-shop"></i>
+                            </div>
+                            <div style="flex:1;">
+                                <div class="order-restaurant-name">@items.RESTAURANT_Name</div>
+                                <div class="text-xs flex items-center gap-1 mt-1" style="color:var(--text-gray);">
+                                    @*  <i class="bi bi-geo-alt"></i>@RestaurantFullAddress *@
+                                    <i class="bi bi-geo-alt"></i>@RestaurantAreaName
+                                </div>
+                                @* <div class="flex items-center gap-6 mt-6">
+                                    <i class="bi bi-star-fill" style="color:var(--amber);font-size:11px;"></i>
+                                    <span class="fw-700 text-sm"></span>
+                                </div> *@
+                            </div>
+                            @*  <span class="badge-rider badge-info">Prep @items.PREPARING_TIME min</span> *@
+                        </div>
+                    </div>
+
+                    <!-- Info grid -->
+                    <div class="stat-grid mb-12">
+                        <div class="stat-box"><div class="stat-val">@RiderToRestaurantDistanceKm  km</div><div class="stat-lbl">Distance</div></div>
+                        @*    <div class="stat-box"><div class="stat-val">~@items.ActualDeliveryMin min</div><div class="stat-lbl">Est. Time</div></div> *@
+
+                        <div class="stat-box" style="background:var(--primary-light);border-color:var(--border-mid);">
+                            <div class="stat-val text-primary-r">&#8377;0</div>
+                            <div class="stat-lbl">You Earn</div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Action buttons -->
+                    <div class="order-action-grid">
+                        <button class="btn-order-skip" @onclick="Reject">
+                            <i class="bi bi-x-lg"></i>Reject
+                        </button>
+                        @*     <button class="btn-order-accept">
+                            <i class="bi bi-check-lg" @onclick="@(() => HandleSumbit(OrderMasterVm.ORDER_CODE, 15, OrderMasterVm.ORDER_ID))"></i>Accept &mdash; &#8377;
+                        </button> *@
+
+                        <button class="btn-order-accept" @onclick="@(() => HandleSumbit(OrderMasterVm.ORDER_CODE, 41, OrderMasterVm.ORDER_ID))">
+
+                            <i class="bi bi-check-lg"></i>
+
+                            Accept &mdash; &#8377;
+
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    }
+}
+
+
+
+
+
+
+@code {
+    public List<OrderItemsViewModels> OrderItmLst = new List<OrderItemsViewModels>();
+    public List<OrderMasterViewModels> GridData = new List<OrderMasterViewModels>();
+    RiderViewModels RiderVm = new RiderViewModels();
+
+
+    [Inject] ILocalStorageService localStorage { get; set; }
+    [Inject] public NavigationManager NavigationManager { get; set; }
+    [Inject] IOrderMasterServices OrderMasterServices { get; set; }
+    [Inject] IJSRuntime JS { get; set; }
+    [Inject] IRiderResponseServices RiderResponseServices { get; set; }
+    [Inject] FirebaseRealtimeService FirebaseRealtimeService { get; set; }
+    OrderMasterViewModels OrderMasterVm = new OrderMasterViewModels();
+    public int USER_ID;
+    public int Rider_Id;
+    int RestaurantId;
+
+    private System.Threading.Timer? masterTimer;
+    private System.Threading.Timer? popupTimer;
+    private int popupSeconds = 20;
+    public bool IsPopupOpen { get; set; } = false;
+    private int remainingSeconds = 300; // 5 minutes
+    private string timerDisplay = "05:00";
+    public string SEARCH_TEXT { get; set; } = string.Empty;
+    string activeMenu = "home";
+    // public int Id { get; set; }
+    int ORDER_ID;
+    public int ExpandedOrderId = -1;
+    RiderResponseViewModels RiderLoginVm = new RiderResponseViewModels();
+    public double RiderToRestaurantDistanceKm { get; set; }
+    protected override async Task OnInitializedAsync()
+    {
+        var token = await localStorage.GetItemAsync<string>("Lampose.Rider.partner_token");
+     
+        if (string.IsNullOrEmpty(token))
+        {
+            NavigationManager.NavigateTo("/");
+            return;
+        }
+        Rider_Id = JwtHelper.GetRiderId(token);
+        USER_ID = JwtHelper.GetUserId(token);
+        RestaurantId = JwtHelper.GetRestaurantId(token);
+        if (Rider_Id > 0)
+        {
+            await RiderLoginById(Rider_Id);
+
+            if (RiderLoginVm.Online_Offline_Status == 1)
+            {
+                StartMasterTimer();
+            }
+
+            await OrderList(RestaurantId, SEARCH_TEXT);
+
+            RiderEvents.OnStatusChanged += RefreshRiderStatus;
+        }
+
+
+
+    }
+
+
+    private async void RefreshRiderStatus()
+    {
+        await RiderLoginById(Rider_Id);
+
+        if (RiderLoginVm.Online_Offline_Status == 1)
+        {
+            StartMasterTimer();
+        }
+        else
+        {
+            masterTimer?.Dispose();
+        }
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public async Task RiderLoginById(int Rider_Id)
+    {
+
+        var result = await RiderResponseServices.GetRiderLoginByRiderId(Rider_Id);
+        if (result != null)
+        {
+            RiderLoginVm = result;
+        }
+
+    }
+
+    public async Task RiderLoginSave()
+    {
+        try
+        {
+            RiderLoginVm.Online_Offline_Status =
+        RiderLoginVm.Online_Offline_Status == 1 ? 0 : 1;
+
+            var Rider = new RiderResponseViewModels
+            {
+                PrimaryKeyId = RiderLoginVm.PrimaryKeyId,
+                RiderId = Rider_Id,
+                Online_Offline_Status = RiderLoginVm.Online_Offline_Status,
+
+                Latitude = RiderLoginVm.Latitude,
+                Longitude = RiderLoginVm.Longitude,
+                Rider_Available_Status = RiderLoginVm.Rider_Available_Status,
+                UserId = USER_ID,
+            };
+
+            await RiderResponseServices.AddRiderLogin(Rider);
+            if (RiderLoginVm.Online_Offline_Status == 1)
+            {
+                StartMasterTimer();
+            }
+            else
+            {
+                masterTimer?.Dispose();
+
+                Console.WriteLine("MASTER TIMER STOPPED");
+            }
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                await JS.InvokeAsync<GeoLocation>(
+                    "getCurrentLocation");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
+
+    // protected override async Task OnAfterRenderAsync(bool firstRender)
+    // {
+    //     if (firstRender)
+    //     {
+    //         await JS.InvokeVoidAsync(
+    //             "getCurrentLocation",
+    //             DotNetObjectReference.Create(this)
+    //         );
+    //     }
+    // }
+    public async Task GetAssignedRiderOrders()
+    {
+        try
+        {
+            var result = await RiderResponseServices.AssignNearByRiderList(0, 0, 0, 0);
+
+            if (result != null && result.Any())
+            {
+                var currentRiderOrder = result.FirstOrDefault(x => x.RiderId == Rider_Id);
+
+                if (currentRiderOrder != null)
+                {
+                    OrderMasterVm.ORDER_ID = currentRiderOrder.OrderId;
+
+                    OrderMasterVm.RESTAURANT_ID = currentRiderOrder.RestaurantId;
+
+
+                    await RiderLoginById(Rider_Id);
+                    if (RiderLoginVm.Online_Offline_Status == 1)
+                    {
+                        await GET_POP_FOOD_ORDER_BYID(currentRiderOrder.RestaurantId, 14);
+                        // StartMasterTimer();
+                    }
+                    else
+                    {
+                        masterTimer?.Dispose();
+
+                        Console.WriteLine("MASTER TIMER STOPPED");
+                    }
+                }
+            }
+
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+
+        }
+    }
+    // private void StartApiPolling()
+    // {
+    //     apiTimer = new System.Threading.Timer(_ =>
+    //     {
+    //         _ = InvokeAsync(async () =>
+    //         {
+    //             try
+    //             {
+    //                 Console.WriteLine("Polling started...");
+
+    //                 await GET_POP_FOOD_ORDER_BYID(RestaurantId, 14);
+
+    //                 Console.WriteLine("API executed");
+
+    //                 StateHasChanged();
+    //             }
+    //             catch (Exception ex)
+    //             {
+    //                 Console.WriteLine("ERROR: " + ex.Message);
+    //             }
+    //         });
+
+    //     }, null, 0, 10000);
+    // }
+
+
+    private void StartApiPolling()
+    {
+        masterTimer = new System.Threading.Timer(_ =>
+        {
+            _ = InvokeAsync(async () =>
+            {
+                try
+                {
+                    Console.WriteLine("Polling started...");
+                    await RiderLoginById(Rider_Id);
+                    if (RiderLoginVm.Online_Offline_Status == 1 && RiderLoginVm.Rider_Available_Status == 0)
+                    {
+                        await GetAssignedRiderOrders();
+                    }
+                    Console.WriteLine("API executed");
+
+                    StateHasChanged();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("ERROR: " + ex.Message);
+                }
+            });
+
+        }, null, 0, 10000);
+    }
+    #region Location
+
+    public string AreaName = "";
+    public string FullAddress = "";
+    public decimal CurrentLatitude;
+    public decimal CurrentLongitude;
+
+    public string RestaurantFullAddress = "";
+
+    public string RestaurantAreaName = "";
+
+    // [JSInvokable]
+    // public async Task ReceiveLocation(
+    //  decimal lat,
+    //  decimal lng,
+    //  string address,
+    //  string landmark,
+    //  string area,
+    //  string city,
+    //  string pincode)
+    // {
+
+    //     CurrentLatitude = lat;
+
+    //     CurrentLongitude = lng;
+
+    //     FullAddress = address;
+
+    //     AreaName = area;
+
+    //     RiderLoginVm.Latitude =
+    //         Convert.ToSingle(lat);
+
+    //     RiderLoginVm.Longitude =
+    //         Convert.ToSingle(lng);
+
+    //     await InvokeAsync(StateHasChanged);
+    // }
+
+    [JSInvokable]
+    public async Task ReceiveRestaurantLocation(
+    decimal lat,
+    decimal lng,
+    string address,
+    string landmark,
+    string area,
+    string city,
+    string pincode)
+    {
+        RestaurantFullAddress = address;
+
+        RestaurantAreaName = area;
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    // private void StartLocationTracking()
+    // {
+    //     locationTimer =
+    //         new System.Threading.Timer(
+    //             _ =>
+    //             {
+    //                 _ = InvokeAsync(async () =>
+    //                 {
+    //                     try
+    //                     {
+
+    //                         if (RiderLoginVm.Online_Offline_Status == 1)
+    //                         {
+    //                             await JS.InvokeVoidAsync( "getCurrentLocation");
+
+    //                             var Rider =
+    //                                 new RiderResponseViewModels
+    //                                 {
+    //                                     PrimaryKeyId =  RiderLoginVm.PrimaryKeyId,
+    //                                     RiderId =Rider_Id,
+    //                                     Online_Offline_Status =  RiderLoginVm.Online_Offline_Status,
+    //                                     Latitude = Convert.ToSingle(CurrentLatitude),
+    //                                     Longitude =  Convert.ToSingle(CurrentLongitude),
+    //                                     Rider_Available_Status =  RiderLoginVm.Rider_Available_Status,
+    //                                     UserId = USER_ID
+    //                                 };
+
+    //                             await RiderResponseServices  .AddRiderLogin(Rider);
+
+    //                             Console.WriteLine(
+    //                                 "Location Updated");
+    //                         }
+    //                     }
+    //                     catch (Exception ex)
+    //                     {
+    //                         Console.WriteLine(ex.Message);
+    //                     }
+
+    //                 });
+
+    //             },
+    //             null,
+    //             0,
+    //             3000);
+    // }
+
+
+    private double CalculateDistance(
+    double riderLat,
+    double riderLng,
+    double restaurantLat,
+    double restaurantLng)
+    {
+        double R = 6371;
+
+        double dLat =
+            DegreeToRadian(restaurantLat - riderLat);
+
+        double dLon =
+            DegreeToRadian(restaurantLng - riderLng);
+
+        double a =
+            Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
+            Math.Cos(DegreeToRadian(riderLat)) *
+            Math.Cos(DegreeToRadian(restaurantLat)) *
+            Math.Sin(dLon / 2) *
+            Math.Sin(dLon / 2);
+
+        double c =
+            2 * Math.Atan2(
+                Math.Sqrt(a),
+                Math.Sqrt(1 - a));
+
+        return R * c;
+    }
+
+    private double DegreeToRadian(double degree)
+    {
+        return degree * (Math.PI / 180);
+    }
+    #endregion
+    private bool isMasterRunning = false;
+    private void StartMasterTimer()
+    {
+        if (masterTimer != null)
+        {
+            masterTimer.Dispose();
+            masterTimer = null;
+        }
+
+        masterTimer =
+            new System.Threading.Timer(
+                async _ =>
+                {
+                    if (isMasterRunning)
+                        return;
+
+                    isMasterRunning = true;
+
+                    try
+                    {
+                        await InvokeAsync(async () =>
+                        {
+                            Console.WriteLine("MASTER TIMER RUNNING");
+                            await UpdateCountdown();
+                            await RiderLoginById(Rider_Id);
+                            if (RiderLoginVm.Online_Offline_Status == 1)
+                            {
+                                await GetAssignedRiderOrders();
+
+                                await UpdateRiderLocation();
+                            }
+                            else
+                            {
+                                Console.WriteLine("RIDER OFFLINE");
+                            }
+
+                            StateHasChanged();
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
+                    finally
+                    {
+                        isMasterRunning = false;
+                    }
+
+                },
+                null, 0, 3000);
+    }
+    private async Task UpdateCountdown()
+    {
+        if (!IsPopupOpen)
+        {
+            remainingSeconds = 300;
+            timerDisplay = "05:00";
+            return;
+        }
+
+        if (remainingSeconds <= 0)
+        {
+            await Reject();
+
+            remainingSeconds = 300;
+
+            timerDisplay = "05:00";
+
+            return;
+        }
+
+        remainingSeconds--;
+
+        var minutes = remainingSeconds / 60;
+
+        var seconds = remainingSeconds % 60;
+
+        timerDisplay = $"{minutes:D2}:{seconds:D2}";
+    }
+    private void StartPopupTimer()
+    {
+        popupTimer?.Dispose();
+
+        popupSeconds = 20;
+
+        popupTimer = new System.Threading.Timer(
+            async _ =>
+            {
+                if (!IsPopupOpen)
+                    return;
+
+                if (popupSeconds <= 0)
+                {
+                    popupTimer?.Dispose();
+
+                    await InvokeAsync(async () =>
+                    {
+                        await Reject();
+                    });
+
+                    return;
+                }
+
+                popupSeconds--;
+
+                await InvokeAsync(StateHasChanged);
+
+            },
+            null,
+            1000,
+            1000
+        );
+    }
+
+    private async Task UpdateRiderLocation()
+    {
+        try
+        {
+            if (RiderLoginVm.Online_Offline_Status != 1)
+            {
+                Console.WriteLine("RIDER OFFLINE");
+
+                return;
+            }
+
+            var position =
+                await JS.InvokeAsync<GeoLocation>(
+                    "getCurrentLocation");
+
+            CurrentLatitude =
+                Convert.ToDecimal(position.latitude);
+
+            CurrentLongitude =
+                Convert.ToDecimal(position.longitude);
+
+            RiderLoginVm.Latitude =
+                Convert.ToSingle(position.latitude);
+
+            RiderLoginVm.Longitude =
+                Convert.ToSingle(position.longitude);
+
+            var Rider =
+                new RiderResponseViewModels
+                {
+                    PrimaryKeyId =
+                        RiderLoginVm.PrimaryKeyId,
+
+                    RiderId =
+                        Rider_Id,
+
+                    Online_Offline_Status =
+                        RiderLoginVm.Online_Offline_Status,
+
+                    Latitude =
+                        RiderLoginVm.Latitude,
+
+                    Longitude =
+                        RiderLoginVm.Longitude,
+
+                    Rider_Available_Status =
+                        RiderLoginVm.Rider_Available_Status,
+
+                    UserId =
+                        USER_ID
+                };
+
+            await RiderResponseServices.AddRiderLogin(Rider);
+
+            Console.WriteLine(
+                $"LOCATION UPDATED : {Rider.Latitude}, {Rider.Longitude}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+    public class GeoLocation
+    {
+        public double latitude { get; set; }
+
+        public double longitude { get; set; }
+    }
+ 
+
+    public void Dispose()
+    {
+        RiderEvents.OnStatusChanged -= RefreshRiderStatus;
+
+        masterTimer?.Dispose();
+    }
+    public async Task GET_POP_FOOD_ORDER_BYID(int RESTAURANT_ID, int ORDER_STATUS)
+    {
+        try
+        {
+            var result = await OrderMasterServices.GET_POP_FOOD_ORDER_BYID(RESTAURANT_ID, ORDER_STATUS);
+
+            // if (result != null && result.ORDER_ID > 0)
+            // {
+            //     OrderMasterVm = result;
+
+            //     GridData = new List<OrderMasterViewModels>{result };
+
+            //     IsPopupOpen = true;
+
+            //     StateHasChanged();
+            // }
+
+            if (result != null && result.ORDER_ID > 0)
+            {
+                OrderMasterVm = result;
+
+                RiderToRestaurantDistanceKm =
+   Math.Round(
+       CalculateDistance(
+           Convert.ToDouble(CurrentLatitude),
+           Convert.ToDouble(CurrentLongitude),
+           Convert.ToDouble(result.LATITUDE),
+           Convert.ToDouble(result.LONGITUDE)),
+       2);
+
+                GridData = new List<OrderMasterViewModels> { result };
+
+                if (!IsPopupOpen)
+                {
+                    IsPopupOpen = true;
+
+                    StartPopupTimer();
+                }
+                var objRef = DotNetObjectReference.Create(this);
+
+                await JS.InvokeVoidAsync(
+                    "reverseGeocode",
+                    result.LATITUDE,
+                    result.LONGITUDE,
+                    objRef
+                );
+
+                StateHasChanged();
+            }
+
+            else
+            {
+                IsPopupOpen = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+
+            IsPopupOpen = false;
+        }
+    }
+
+
+    // public async Task GET_POP_FOOD_ORDER_BYID(int RESTAURANT_ID, int ORDER_STATUS)
+    // {
+    //     try
+    //     {
+    //         var result = await OrderMasterServices.GET_POP_FOOD_ORDER_BYID(RESTAURANT_ID, ORDER_STATUS);
+
+    //         if (result != null && result.ORDER_ID > 0)
+    //         {
+    //             OrderMasterVm = result;
+    //             // GridData = new List<OrderMasterViewModels> { result };
+    //             IsPopupOpen = true;
+    //         }
+    //         else
+    //         {
+    //             IsPopupOpen = false;
+    //         }
+    //     }
+    //     catch (Exception ex)
+    //     {
+    //         IsPopupOpen = false;
+    //     }
+    // }
+
+
+
+
+    public async Task HandleSumbit(string ordercode, int orderstatusid, int orderid)
+    {
+
+        IsPopupOpen = false;
+        // masterTimer?.Dispose();
+        OrderMasterVm.ORDER_CODE = ordercode;
+        OrderMasterVm.ORDER_STATUS = orderstatusid;
+        OrderMasterVm.ORDER_ID = orderid;
+        OrderMasterVm.CANCEL_REASON = "";
+        OrderMasterVm.CANCELLED_BY = "";
+        OrderMasterVm.ORDER_TYPE = "";
+        OrderMasterVm.SPECIAL_INSTRUCTIONS = "";
+        OrderMasterVm.UserName = "";
+
+        var result = await OrderMasterServices.UpdateOrderStatus(OrderMasterVm);
+
+        await RiderResponseServices.RiderOrderStatus(OrderMasterVm.ORDER_ID, Rider_Id, USER_ID, "ACCEPT");
+
+        await FirebaseRealtimeService
+    .UpdateRiderLocation(
+        new FirebaseRiderTracking
+        {
+            RiderId = Rider_Id,
+
+            OrderId = OrderMasterVm.ORDER_ID,
+
+            Latitude =
+                Convert.ToDouble(
+                    RiderLoginVm.Latitude),
+
+            Longitude =
+                Convert.ToDouble(
+                    RiderLoginVm.Longitude),
+
+            UpdatedAt =
+                DateTime.UtcNow
+        });
+
+
+        var OrderParaId = EncodeAndDecode.EncodeTo64(Convert.ToString(orderid));
+        // var OrderRestId = EncodeAndDecode.EncodeTo64(Convert.ToString(OrderMasterVm.RESTAURANT_ID));
+        // var OrderUserId = EncodeAndDecode.EncodeTo64(Convert.ToString(OrderMasterVm.USER_ID));
+        Nav.NavigateTo($"/navigate{OrderParaId}");
+        StateHasChanged();
+
+    }
+
+
+
+
+    // private void StartCountdown()
+    // {
+    //     countdownTimer = new System.Threading.Timer(async _ =>
+    //     {
+    //         if (remainingSeconds <= 0)
+    //         {
+    //             countdownTimer?.Dispose();
+    //             return;
+    //         }
+
+    //         remainingSeconds--;
+
+    //         var minutes = remainingSeconds / 60;
+    //         var seconds = remainingSeconds % 60;
+
+    //         timerDisplay = $"{minutes:D2}:{seconds:D2}";
+
+    //         await InvokeAsync(StateHasChanged);
+
+    //     }, null, 0, 1000);
+    // }
+
+
+    // public async Task OrderList(int RESTAURANT_ID)
+    // {
+
+    //     GridData = new List<OrderMasterViewModels>();
+    //     var result = await OrderMasterServices.GetListOf_OrderMaster_By_RestId(RESTAURANT_ID, 14);
+    //     if (result != null)
+    //     {
+    //         GridData = result.ToList();
+    //         StateHasChanged();
+    //     }
+    // }
+
+    public async Task OrderList(int RESTAURANT_ID, string SEARCH_TEXT)
+    {
+
+        GridData = new List<OrderMasterViewModels>();
+        var result = await OrderMasterServices.GetListOf_OrderMaster_By_RestId(RESTAURANT_ID, 14, SEARCH_TEXT);
+        if (result != null)
+        {
+            foreach (var item in result)
+            {
+
+                //    GridData.Add(new OrderMasterViewModels()
+                //    {
+                //        ORDER_ID = item.ORDER_ID,
+                //        ORDER_CODE = item.ORDER_CODE,
+                //        UserName=item.UserName,
+                //        USER_ID = item.USER_ID,
+                //        RESTAURANT_ID = item.RESTAURANT_ID,
+                //        ORDER_TYPE = item.ORDER_TYPE,
+                //        ORDER_DATE = item.ORDER_DATE,
+                //        ITEM_TOTAL = item.ITEM_TOTAL,
+                //        TOTAL_AMOUNT = item.TOTAL_AMOUNT,
+                //        ORDER_STATUS = item.ORDER_STATUS,
+                //        RESTAURANT_Name = item.RESTAURANT_Name,
+
+
+                //    });
+                //}
+                GridData = result.ToList();
+            }
+            StateHasChanged();
+        }
+    }
+
+
+    public async Task Reject()
+    {
+
+        await RiderResponseServices.RiderOrderStatus(OrderMasterVm.ORDER_ID, Rider_Id, USER_ID, "REJECT");
+        IsPopupOpen = false;
+    }
+
+}
+
+
+<style>
+    .alertmodal {
+        display: block !important; /* Hidden by default */
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .delivery-map-card {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        border-radius: 22px;
+        background: #eef6f0;
+        border: 1px solid #bbf7d0;
+        margin-bottom: 14px;
+    }
+
+    .delivery-map-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* DOTTED ROUTE */
+    .route-line {
+        position: absolute;
+        top: 48%;
+        left: 23%;
+        width: 54%;
+        border-top: 4px dashed #16a34a;
+        transform: rotate(-18deg);
+        z-index: 5;
+    }
+
+    /* COMMON POINT */
+    .map-point {
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        z-index: 10;
+        box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    }
+
+    /* RIDER POINT */
+    .rider-point {
+        left: 16%;
+        top: 58%;
+        background: #1e293b;
+    }
+
+    /* RESTAURANT POINT */
+    .restaurant-point {
+        right: 16%;
+        top: 24%;
+        background: #16a34a;
+    }
+
+    .map-point i {
+        font-size: 18px;
+    }
+
+    /* LIVE BADGE */
+    .map-overlay-top {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 20;
+    }
+
+    .map-chip-live {
+        background: #16a34a;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 6px 20px rgba(22,163,74,.25);
+    }
+
+    .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #bbf7d0;
+    }
+</style>

@@ -1,0 +1,93 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = Lampose_Rider
+build_property.RootNamespace = Lampose_Rider
+build_property.ProjectDir = C:\APPLICATIONS\Lampose\This Is Final\Rider\Lampose_Rider\Lampose_Rider\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\APPLICATIONS\Lampose\This Is Final\Rider\Lampose_Rider\Lampose_Rider
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/BusinessDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQnVzaW5lc3NEZXRhaWxzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/DeliveryConfirm.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGVsaXZlcnlDb25maXJtLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/Earnings.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRWFybmluZ3MucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/Login.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/MessageScreen.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWVzc2FnZVNjcmVlbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/Navigation.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTmF2aWdhdGlvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/OrderRequest.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3JkZXJSZXF1ZXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/Orders.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3JkZXJzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/OtpVerify.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3RwVmVyaWZ5LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/Profile.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvZmlsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Pages/Register.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVnaXN0ZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Shared/BottomNav.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEJvdHRvbU5hdi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-waev09dvv9
+
+[C:/APPLICATIONS/Lampose/This Is Final/Rider/Lampose_Rider/Lampose_Rider/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-pid1rvnu5x

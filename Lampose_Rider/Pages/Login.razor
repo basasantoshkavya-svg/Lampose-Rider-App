@@ -1,0 +1,141 @@
+@page "/"
+@page "/Reg/{ParaId}"
+@* @page "/login" *@
+@inject NavigationManager Nav
+@inject AppState AppState
+
+@if (PageShowDiakogue == true)
+{
+    <div class="page-shell">
+
+        <!-- Green hero header -->
+        <div class="hero-header">
+            <div class="hero-circle-tr"></div>
+            <div class="hero-circle-bl"></div>
+
+            <div class="hero-brand anim-0">
+                <div class="hero-brand-icon">
+                    <i class="bi bi-bicycle" style="font-size:26px;color:var(--primary);"></i>
+                </div>
+                <div class="hero-brand-text">
+                    <h1><span style="color:black;">lampose</span> Rider</h1>
+                    <p>Delivery Partner App</p>
+                </div>
+            </div>
+
+            <div class="anim-1" style="position:relative;z-index:1;">
+                <div class="hero-headline">
+                    Deliver. Earn.<br />Every Day.
+                </div>
+                <div class="hero-subline">Join 50,000+ partners across India</div>
+            </div>
+        </div>
+
+        <!-- Stats strip — pulled up -->
+        <div class="stats-strip anim-2">
+            @foreach (var (icon, val, lbl) in new[] { ("bi bi-shield-check", "Verified", "KYC"), ("bi bi-clock", "24/7", "Support"), ("bi bi-wallet2", "Daily", "Payout") })
+            {
+                <div class="stats-strip-item">
+                    <i class="@icon"></i>
+                    <div class="stats-strip-val">@val</div>
+                    <div class="stats-strip-lbl">@lbl</div>
+                </div>
+            }
+        </div>
+
+        <EditForm Model="@loginViewModels" OnvalidSubmit="@HandleSubmit">
+            <DataAnnotationsValidator />
+            <!-- Form section -->
+            <div class="form-section">
+                <div class="form-section-title mb-4 anim-3">Welcome Back</div>
+                <div class="form-section-subtitle anim-3">Enter your registered mobile number</div>
+
+                <div class="input-group anim-3">
+                    @*  <label class="input-label">Mobile Number</label> *@
+                    <div class="phone-input-wrap">
+                        <div class="phone-prefix">
+                            <i class="bi bi-telephone-fill"></i>
+                            +91
+                            <i class="bi bi-chevron-down" style="font-size:10px;color:var(--text-gray);"></i>
+                        </div>
+                        <input class="input-field phone-input-field"
+                               type="tel" maxlength="10" placeholder="10-digit mobile number"
+                               @bind="loginViewModels.PhoneNumber" />
+                    </div>
+                </div>
+
+                <div class="otp-hint mb-20 anim-3">
+                    <i class="bi bi-info-circle"></i>
+                    OTP will be sent via SMS to this number
+                </div>
+
+                <button class="btn btn-primary anim-4" type="submit">
+                    <i class="bi bi-send-fill"></i>Send OTP
+                </button>
+
+
+                @* <div class="divider anim-4"><span>OR</span></div>
+
+        <button class="btn btn-ghost anim-4" @onclick='() => Nav.NavigateTo("/register")'>
+            <i class="bi bi-person-plus"></i>New Partner? Register Here
+        </button> *@
+            </div>
+        </EditForm>
+    </div>
+
+}
+
+@if (adminacceptpopup == true)
+{
+    <div class="modal" >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h4 class="modal-title">Modal Heading</h4>
+               @*      <button type="button" class="btn-close" data-bs-dismiss="modal"></button> *@
+                </div>
+
+                <!-- Modal body -->
+    @if (RiderVm.is_verified != 1)
+    {
+                <div class="modal-body">
+                    Admin have to verify the doduments .
+                    Application is in processing.....
+                </div>
+    }
+                @if (RiderVm.is_verified == 1)
+                {
+                    <div class="modal-body">
+                        Admin Verified Your  doduments .
+                        Application is Accepted Click Continue And Login .....
+                    </div>
+
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal" @onclick="Logout">Continue</button>
+                }
+                <!-- Modal footer -->
+                @*    <div class="modal-footer">
+                @if (propertyMasterView.IS_SUBMIT == 1)
+                {
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal" onclick="@AdminSubmit">Admin Accept</button>
+
+                }
+                @if (propertyMasterView.IS_VERIFIED == 1)
+                {
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal" onclick="@GoToDashboard">GoToDashboard</button>
+                }
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal" >Close</button>
+            </div> *@
+
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .modal {
+        display: block !important; /* Hidden by default */
+        background-color: rgba(0,0,0,0.4);
+    }
+</style>

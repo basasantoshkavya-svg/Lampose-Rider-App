@@ -1,0 +1,156 @@
+@page "/delivery-confirm/{OrderCode}/{OStatusId}/{Order_Id}/{RestId}/{OUserId}"
+@inject NavigationManager Nav
+<div class="dc-page-shell">
+
+    <!-- Green header -->
+    <div class="hero-header--short" style="padding:38px 20px 76px;text-align:center;">
+        <div style="position:absolute;top:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07);"></div>
+        <div style="position:absolute;bottom:-50px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(0,0,0,.05);"></div>
+
+        <div style="position:relative;z-index:1;display:inline-block;margin-bottom:16px;">
+            <div class="dc-ring"></div>
+
+            <div class="dc-header-icon anim-0">
+                <i class="bi bi-box-seam-fill"></i>
+            </div>
+        </div>
+
+        <div class="dc-header-title anim-1">
+            Almost Done!
+        </div>
+
+  @*       <div class="dc-header-subtitle anim-2">
+            Enter customer OTP to confirm delivery
+        </div> *@
+
+        <div class="dc-customer-pill anim-2">
+
+          @*   <div class="avatar avatar-sm fw-800"
+                 style="width:32px;height:32px;font-size:13px;">
+                T
+            </div> *@
+
+            <div class="avatar avatar-sm fw-800"
+                 style="width:32px;height:32px;font-size:13px;">
+
+                @(string.IsNullOrEmpty(UserVM.UserName)
+                                ? ""
+                                : UserVM.UserName.Substring(0, 1).ToUpper())
+
+            </div>
+
+            <div style="text-align:left;">
+                <div class="customer-name">
+                    @UserVM.UserName
+                </div>
+
+            </div>
+
+            <span class="dc-cod-badge">
+               @OrderMasterVm.TOTAL_AMOUNT
+            </span>
+
+        </div>
+    </div>
+
+    <!-- Card -->
+    <div class="pull-up-card">
+        @if (CollectCashpopup == true)
+        {
+        <div class="sheet-pill"></div>
+
+        <div class="pull-up-title anim-1">
+            Collect Payment
+        </div>
+
+        <div class="pull-up-subtitle anim-1 mb-16">
+            Please Collect Payment from the Customer
+        </div>
+
+        <!-- COD ALERT -->
+        <div class="alert-cod anim-2">
+            <i class="bi bi-cash-coin"
+               style="font-size:16px;"></i>
+
+            Collect Cash: ₹@OrderMasterVm.TOTAL_AMOUNT on delivery
+        </div>
+
+      @*   <!-- OTP BOXES -->
+        <div class="otp-row mb-16 anim-2">
+
+            <input class="otp-box"
+                   type="text"
+                   maxlength="1" />
+
+            <input class="otp-box"
+                   type="text"
+                   maxlength="1" />
+
+            <input class="otp-box"
+                   type="text"
+                   maxlength="1" />
+
+            <input class="otp-box"
+                   type="text"
+                   maxlength="1" />
+
+        </div> *@
+
+        <!-- PHOTO -->
+ @*        <div class="photo-proof-zone">
+
+            <i class="bi bi-camera"
+               style="color:var(--text-gray);"></i>
+
+            <div class="photo-proof-label"
+                 style="color:var(--text-gray);">
+                Add delivery photo (optional)
+            </div>
+
+            <input type="file"
+                   accept="image/*"
+                   capture="environment"
+                   style="display:none;" />
+
+        </div> *@
+
+        <!-- BUTTON -->
+        <button class="btn btn-primary anim-3 mb-3" @onclick="cashcollected">
+            <i class="bi bi-patch-check-fill"></i>
+            Cash Collected
+        </button>
+        }
+
+        @if (ConformDelivery == true)
+        {
+        <!-- SUMMARY -->
+        <div class="order-summary-table">
+
+            <div class="order-summary-row">
+                <span class="row-label">Order ID</span>
+                <span class="fw-700">#@OrderMasterVm.ORDER_ID</span>
+            </div>
+
+            <div class="order-summary-row">
+                <span class="row-label">Restaurant</span>
+                <span class="fw-700">@RestaurantViewModels.RESTAURANT_NAME</span>
+            </div>
+
+
+            <div class="order-summary-row">
+                <span class="row-label">Your Earnings</span>
+                <span class="fw-700 text-primary-r">₹0</span>
+            </div>
+
+        </div>
+
+        <!-- CONFIRM -->
+        <button class="btn btn-primary anim-3" @onclick="HandleSumbit">
+            <i class="bi bi-patch-check-fill"></i>
+            Confirm Delivery
+        </button>
+        }
+
+    </div>
+
+</div>

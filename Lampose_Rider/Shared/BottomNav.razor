@@ -1,0 +1,34 @@
+@inject NavigationManager Nav
+@inject AppState AppState
+
+<div class="bottom-nav">
+    @foreach (var item in _items)
+    {
+        var active = IsActive(item.Path);
+        <button class="nav-item @(active ? "active" : "")" @onclick="() => Nav.NavigateTo(item.Path)">
+            <div style="position:relative;">
+                @if (active)
+                {
+                    <div style="position:absolute;inset:-4px;background:var(--primary-light);border-radius:var(--r-sm);z-index:-1;"></div>
+                }
+                <i class="@item.Icon"></i>
+                @if (item.Path == "/orders" && AppState.ActiveOrder != null)
+                {
+                    <span class="nav-badge">1</span>
+                }
+            </div>
+            <span>@item.Label</span>
+        </button>
+    }
+</div>
+
+@code {
+    record NavItem(string Path, string Icon, string Label);
+    NavItem[] _items = {
+        new("/dashboard", "bi bi-house-fill",  "Home"),
+        // new("/orders",    "bi bi-box-seam",    "Orders"),
+        new("/earnings",  "bi bi-wallet2",     "Earnings"),
+        new("/profile",   "bi bi-person-fill", "Profile"),
+    };
+    bool IsActive(string path) => Nav.Uri.EndsWith(path);
+}

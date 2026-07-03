@@ -1,0 +1,754 @@
+@page "/register/{PUserId?}/{PRiderId?}"
+
+
+<div class="top-bar">
+    <a class="back-btn" href="/login"><i class="bi bi-arrow-left"></i></a>
+    <span class="bar-title">Become a Partner</span>
+    <div style="width:36px;"></div>
+</div>
+
+<div class="content">
+    <!-- Step labels -->
+    @* <div class="reg-step-labels mb-6 anim-0">
+        <span class="reg-step-label active">Personal Info</span>
+        <span class="reg-step-label inactive">Documents</span>
+        <span class="reg-step-label inactive">Vehicle</span>
+    </div>
+    <div class="reg-bar anim-0">
+        <div class="reg-step done"></div>
+        <div class="reg-step active"></div>
+        <div class="reg-step"></div>
+    </div> *@
+
+    <!-- Info card -->
+@*     <div class="earn-today-card card-reg anim-1">
+        <div class="flex items-center gap-10">
+            <div class="earn-today-icon">
+                <i class="bi bi-rocket-takeoff-fill"></i>
+            </div>
+            <div>
+                <div class="fw-700 text-sm">Start earning </div>
+                <div class="text-sm text-muted">Setup takes less than 5 minutes</div>
+            </div>
+        </div>
+    </div>
+ *@
+    <!-- Personal info -->
+    <div class="card-reg anim-2">
+        <div class="section-title mb-14">Personal Information</div>
+        <div class="input-group">
+            <label class="input-label">Full Name</label>
+            <div class="input-wrap">
+                <i class="bi bi-person-fill input-icon"></i>
+                <input class="input-field" type="text" placeholder="Enter your full name" @bind="UserVM.UserName" />
+            </div>
+        </div>
+   @*      @if (PhoneNumberDIALOG == true)
+        {
+            <div class="input-group" style="position: relative;">
+                
+                <!--!--><label class="input-label">Mobile Number</label>
+                
+
+                    <div class="input-wrap">
+                        <!--!--><i class="bi bi-telephone-fill input-icon"></i>
+                        <input class="input-field" type="tel" placeholder="+91 XXXXX XXXXX" @bind="loginViewModels.PhoneNumber">
+                    </div>
+                    <div style="display: flex;justify-content: end;">
+                        <div style="position: absolute; top: 20px; z-index: 1;">
+                        <a class="send-otp-btn" @onclick="HandleSubmit">Send Otp</a>
+                        </div>
+                    </div>
+              
+
+            </div>
+        }
+        @if (OtpDIALOG == true)
+        {
+            <div>
+                <div>
+                    <div class="otp-row mb-10 anim-2">
+                        <input class="otp-box " type="text" maxlength="1"
+                               @bind="otp1"
+                               @oninput="(e) => Input(e, 1)"
+                               @ref="otpBox1" />
+                        <input class="otp-box " type="text" maxlength="1"
+                               @bind="otp2"
+                               @oninput="(e) => Input(e, 2)"
+                               @ref="otpBox2" />
+                        <input class="otp-box " type="text" maxlength="1"
+                               @bind="otp3"
+                               @oninput="(e) => Input(e, 3)"
+                               @ref="otpBox3" />
+                        <input class="otp-box " type="text" maxlength="1"
+                               @bind="otp4"
+                               @oninput="(e) => Input(e, 4)"
+                               @ref="otpBox4" />
+                        <input class="otp-box " type="text" maxlength="1"
+                               @bind="otp5"
+                               @oninput="(e) => Input(e, 5)"
+                               @ref="otpBox5" />
+                        <input class="otp-box " type="text" maxlength="1"
+                               @bind="otp6"
+                               @oninput="(e) => Input(e, 6)"
+                               @ref="otpBox6" />
+                    </div>
+                    <div style="text-align:center;font-size:13px;color:var(--tu);margin-bottom:14px">
+                        Didn't receive OTP? <span style="color:var(--gm);font-weight:700;cursor:pointer" @onclick="OTPHandleSubmit">Resend OTP</span>
+                    </div>
+                    <div class="info-note">OTP is valid for 10 minutes. Do not share it with anyone.</div>
+                </div>
+                <div class="bottom">
+                    <button class="btn-lmp" @onclick="VerifyOTP">
+                        Verify & Continue →
+                    </button>
+                </div>
+            </div>
+        }
+       *@
+        
+        
+        
+        <div class="input-group">
+            <label class="input-label">Email Address</label>
+            <div class="input-wrap">
+                <i class="bi bi-envelope-fill input-icon"></i>
+                <input class="input-field" type="email" placeholder="your@email.com" @bind="UserVM.Email" />
+            </div>
+        </div>
+        <div class="input-group">
+            <label class="input-label">Date of Birth</label>
+            <div class="input-wrap">
+                <i class="bi bi-calendar3 input-icon"></i>
+                <input class="input-field" type="date" @bind="UserVM.DateOfBirth" />
+            </div>
+        </div>
+        @* <div class="input-group mb-0">
+            <label class="input-label">Gender</label>
+            <div class="input-wrap">
+                <i class="bi bi-geo-alt-fill input-icon"></i>
+                <input class="input-field" type="text" placeholder="Select your city" @bind="UserVM.Gender" />
+            </div>
+        </div> *@
+    </div>
+
+    <!-- Vehicle type -->
+    <div class="card-reg anim-3">
+        <div class="section-title mb-14">Vehicle Type</div>
+        <div class="vehicle-opts">
+            @foreach (var item in VehicleData)
+            {
+                <button class="v-opt @(RiderVm.VehicleType == item.MfId ? "sel" : "")"
+                        @onclick='() => SelectVehicle(item.MfId)'>
+
+                    <i class="@(item.ParameterValue == "PETROL"
+                                          ? "bi bi-fuel-pump"
+                                          : "bi bi-lightning-charge")">
+                </i>
+
+                    @item.ParameterValue
+                </button>
+            }
+        </div>
+        @* <div class="input-group mb-0">
+            <label class="input-label">Vehicle Number</label>
+            <div class="input-wrap">
+                <i class="bi bi-card-text input-icon"></i>
+                <input class="input-field" type="text" placeholder="TS 01 AB 1234" @bind="_vehicleNum" />
+            </div>
+        </div> *@
+    </div>
+
+    <!-- Documents -->
+    <div class="card-reg anim-4">
+        <div class="section-title mb-4">Upload Documents</div>
+        <div class="mb-14 text-sm text-muted">Clear photos of original documents required</div>
+        <div class="doc-upload-grid">
+            @foreach (var d in _docs)
+            {
+                <div class="upload-zone @(d.Uploaded ? "done" : "")" @onclick="() => OpenDocPopup(d)">
+                    <i class="@(d.Uploaded ? "bi bi-check-circle-fill" : d.Icon)"
+                       style="font-size:22px;color:@(d.Uploaded ? "var(--success)" : "var(--text-muted)");display:block;margin-bottom:6px;"></i>
+                    <div style="font-size:10px;font-weight:600;color:@(d.Uploaded ? "var(--success)" : "var(--text-muted)");line-height:1.3;">
+                        @d.Name<br/>
+                        <span style="font-size:9px;">@(d.Uploaded ? "Uploaded" : "Tap to upload")</span>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="terms-row">
+            <input type="checkbox" @bind="_agreed" />
+            <label>
+                I confirm all documents are genuine and agree to
+                <a href="#">Terms &amp; Conditions</a>
+            </label>
+        </div>
+
+        <button class="btn btn-primary"
+                @onclick="RiderSave">
+            @* disabled="@(!IsFormValid())" *@
+            
+            <i class="bi bi-send-check-fill"></i>Submit Application
+        </button>
+        <div class="verify-note">Verification takes 2–4 hours</div>
+    </div>
+</div>
+@if (_showDocPopup && _activeDoc != null)
+{
+    <div class="doc-popup-backdrop" @onclick="() => _showDocPopup = false"></div>
+
+    <div class="doc-popup">
+        <div class="doc-popup-header">
+            <span>@_activeDoc.Name</span>
+            <i class="bi bi-x-lg" @onclick="() => _showDocPopup = false"></i>
+        </div>
+
+        <div class="doc-popup-body">
+            <p>Upload your @_activeDoc.Name clearly.</p>
+
+            @if (_activeDoc.Type == "DL")
+            {@* 
+                <img src="images/dl.jpeg" style="width:100%;padding:13px 0px;" /> *@
+                <div class="mb-3">
+                <label class="lmp-label">Driving License Number *</label>
+                <input class="lmp-input" style="margin-bottom:5px" type="text" placeholder="" maxlength="12" @bind="RiderVm.DrivingLicenseNo">
+                <label class="lmp-label">Expired Date *</label>
+                <input class="lmp-input" style="margin-bottom:5px" type="date" @bind="RiderVm.LicenseEpireDate" >
+                <label class="lmp-label">Vehicle Number *</label>
+                <input class="lmp-input" style="margin-bottom:5px" type="text" placeholder="" maxlength="12" @bind="RiderVm.VehicleNumber">
+                </div>
+          @*       <label for="dlfrontUpload" class="input-label mb-6">
+                    <div class="upload-box">
+                        <i class="bi bi-image"></i><br>
+                        <strong>Upload Front</strong>
+                    </div>
+                </label>
+
+                <input type="file" id="dlfrontUpload" hidden>
+
+                <label for="dlbackUpload" class="input-label mb-6">
+                    <div class="upload-box">
+                        <i class="bi bi-image"></i><br>
+                        <strong>Upload Back</strong>
+                    </div>
+                </label>
+                <input type="file" id="dlbackUpload" hidden> *@
+
+                <!-- DL Front -->
+
+                <div class="doc-preview-box mb-3">
+
+                    @if (string.IsNullOrEmpty(DlFrontPreview))
+                    {
+                        <label for="dlfrontUpload" class="input-label mb-0 w-100">
+
+                            <div class="upload-box">
+
+                                <i class="bi bi-image"></i><br>
+
+                                <strong>UPLOAD FRONT</strong>
+
+                            </div>
+
+                        </label>
+                    }
+                    else
+                    {
+                        <div class="preview-wrapper">
+
+                            <img src="@DlFrontPreview"
+                                 class="preview-image" />
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    @onclick="RemoveDlFront">
+
+                                <i class="bi bi-x-lg"></i>
+
+                            </button>
+
+                        </div>
+                    }
+
+                    <InputFile id="dlfrontUpload"
+                               hidden
+                               OnChange="@(e => HandlePreview(
+                                                             e,
+                                                                                f => DlFrontBytes = f,
+                       t => DlFrontContentType = t,
+                       p => DlFrontPreview = p))" />
+
+        </div>
+
+
+
+                <!-- DL Back -->
+
+                <div class="doc-preview-box">
+
+            @if (string.IsNullOrEmpty(DlBackPreview))
+                    {
+                        <label for="dlbackUpload" class="input-label mb-0 w-100">
+
+                            <div class="upload-box">
+
+                                <i class="bi bi-image"></i><br>
+
+                                <strong>UPLOAD BACK</strong>
+
+                            </div>
+
+                        </label>
+                    }
+                    else
+                    {
+                        <div class="preview-wrapper">
+
+                            <img src="@DlBackPreview"
+                                 class="preview-image" />
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    @onclick="RemoveDlBack">
+
+                                <i class="bi bi-x-lg"></i>
+
+                            </button>
+
+                        </div>
+                    }
+
+                    <InputFile id="dlbackUpload"
+                               hidden
+                               OnChange="@(e => HandlePreview(
+                                                             e,
+                                                                             f => DlBackBytes = f,
+                       t => DlBackContentType = t,
+                       p => DlBackPreview = p))" />
+
+        </div>
+
+            }
+      
+            else if (_activeDoc.Type == "AADHAAR")
+            {
+               @*  <img src="images/aadharcard.png" style="width:100%;padding:13px 0px;" /> *@
+                <div class="mb-3">
+                    <label class="input-label mb-1">Aadhar No</label>
+                    <input class="form-control" @bind="RiderVm.AadhaarNumber"/>
+                </div>
+
+
+                <!-- Aadhaar Front -->
+
+                <div class="doc-preview-box mb-3">
+
+                    @if (string.IsNullOrEmpty(AadhaarFrontPreview))
+                    {
+                        <label for="frontUpload" class="input-label mb-0 w-100">
+
+                            <div class="upload-box">
+
+                                <i class="bi bi-image"></i><br>
+
+                                <strong>UPLOAD FRONT</strong>
+
+                            </div>
+
+                        </label>
+                    }
+                    else
+                    {
+                        <div class="preview-wrapper">
+
+                            <img src="@AadhaarFrontPreview"
+                                 class="preview-image" />
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    @onclick="RemoveAadhaarFront">
+
+                                <i class="bi bi-x-lg"></i>
+
+                            </button>
+
+                        </div>
+                    }
+
+                    <InputFile id="frontUpload"
+                               hidden
+                               OnChange="@(e => HandlePreview(
+                                                             e,
+                                                                             f => AadhaarFrontBytes = f,
+                       t => AadhaarFrontContentType = t,
+                       p => AadhaarFrontPreview = p))" />
+
+        </div>
+
+
+
+                <!-- Aadhaar Back -->
+
+                <div class="doc-preview-box">
+
+            @if (string.IsNullOrEmpty(AadhaarBackPreview))
+                    {
+                        <label for="backUpload" class="input-label mb-0 w-100">
+
+                            <div class="upload-box">
+
+                                <i class="bi bi-image"></i><br>
+
+                                <strong>UPLOAD BACK</strong>
+
+                                <div>
+                                    <small class="text-muted">
+                                        (EVEN IF AADHAR CARD BACK IS BLANK)
+                                    </small>
+                                </div>
+
+                            </div>
+
+                        </label>
+                    }
+                    else
+                    {
+                        <div class="preview-wrapper">
+
+                            <img src="@AadhaarBackPreview"
+                                 class="preview-image" />
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    @onclick="RemoveAadhaarBack">
+
+                                <i class="bi bi-x-lg"></i>
+
+                            </button>
+
+                        </div>
+                    }
+
+                    <InputFile id="backUpload"
+                               hidden
+                               OnChange="@(e => HandlePreview(
+                                                             e,
+                                                                               f => AadhaarBackBytes = f,
+                       t => AadhaarBackContentType = t,
+                       p => AadhaarBackPreview = p))" />
+
+        </div>
+
+
+                <!-- Upload Front -->
+            @*     <label for="frontUpload" class="input-label mb-6">
+                    <div class="upload-box">
+                        <i class="bi bi-image"></i><br>
+                        <strong>Upload Front</strong>
+                    </div>
+                </label>
+
+                <input type="file" id="frontUpload" hidden> *@
+
+                <!-- Upload Back -->
+           @*      <label for="backUpload" class="input-label mb-6">
+                    <div class="upload-box">
+                        <i class="bi bi-image"></i><br>
+                        <strong>Upload Back</strong>
+                        <div><small class="text-muted">(Even if Aadhar Card back is blank)</small></div>
+                    </div>
+                </label>
+                <input type="file" id="backUpload" hidden> *@
+            }
+            else if (_activeDoc.Type == "PAN")
+            {
+             @*    <img src="images/pan.jpg" style="width:100%;padding:13px 0px;" /> *@
+                <div class="mb-3">
+                <label class="lmp-label">PAN Number *</label>
+                <input class="lmp-input" style="margin-bottom:5px" type="text" placeholder="10-character PAN number" maxlength="10"  @bind="RiderVm.PanNumber">
+                <div style="font-size:11.5px;color:var(--tu);margin-bottom:12px">PAN number must be 10 characters</div>
+                </div>
+
+                <!-- PAN Front -->
+
+                <div class="doc-preview-box mb-3">
+
+                    @if (string.IsNullOrEmpty(PanFrontPreview))
+                    {
+                        <label for="panfrontUpload" class="input-label mb-0 w-100">
+
+                            <div class="upload-box">
+
+                                <i class="bi bi-image"></i><br>
+
+                                <strong>UPLOAD FRONT</strong>
+
+                            </div>
+
+                        </label>
+                    }
+                    else
+                    {
+                        <div class="preview-wrapper">
+
+                            <img src="@PanFrontPreview"
+                                 class="preview-image" />
+
+                            <button type="button"
+                                    class="remove-btn"
+                                    @onclick="RemovePanFront">
+
+                                <i class="bi bi-x-lg"></i>
+
+                            </button>
+
+                        </div>
+                    }
+
+                    <InputFile id="panfrontUpload"
+                               hidden
+                               OnChange="@(e => HandlePreview(
+                                                             e,
+                                                                                  f => PanFrontBytes = f,
+                       t => PanFrontContentType = t,
+                       p => PanFrontPreview = p))" />
+
+        </div>
+
+        <!-- PAN Back -->
+
+        <div class="doc-preview-box">
+
+            @if (string.IsNullOrEmpty(PanBackPreview))
+                        {
+            <label for="panbackUpload"
+                   class="input-label mb-0 w-100">
+
+                <div class="upload-box">
+
+                    <i class="bi bi-image"></i><br>
+
+                    <strong>UPLOAD BACK</strong>
+
+                </div>
+
+            </label>
+                        }
+                        else
+                        {
+            <div class="preview-wrapper">
+
+                <img src="@PanBackPreview"
+                     class="preview-image" />
+
+                <button type="button"
+                        class="remove-btn"
+                        @onclick="RemovePanBack">
+
+                    <i class="bi bi-x-lg"></i>
+
+                </button>
+
+            </div>
+                        }
+
+            <InputFile id="panbackUpload"
+                       hidden
+                       OnChange="@(e => HandlePreview(
+                                                                            e,
+                                                                                            f => PanBackBytes = f,
+                       t => PanBackContentType = t,
+                       p => PanBackPreview = p))" />
+
+        </div>
+
+          @*       <label for="panfrontUpload" class="input-label mb-6">
+                    <div class="upload-box">
+                        <i class="bi bi-image"></i><br>
+                        <strong>Upload Front</strong>
+                    </div>
+                </label>
+
+                <input type="file" id="panfrontUpload" hidden>
+
+                <label for="panbackUpload" class="input-label mb-6">
+                    <div class="upload-box">
+                        <i class="bi bi-image"></i><br>
+                        <strong>Upload Back</strong>
+                    </div>
+                </label>
+                <input type="file" id="panbackUpload" hidden> *@
+            }
+            else if (_activeDoc.Type == "SELFIE")
+            {
+                <div class="mt-3">
+                    <div class="sec-title">Take a Selfie</div>
+                    <p class="sec-sub">Remove spectacles, hat, and mask. A clearly visible face gets approved faster.</p>
+                    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
+@*                         <div style="width:190px;height:190px;border-radius:50%;border:3px dashed #cacbc9;display:flex;align-items:center;justify-content:center;background:var(--gw)">
+                            <div>
+                                <div style="font-size:52px"><i class="bi bi-camera-fill"></i></div>
+                                <div style="font-size:11.5px;color:var(--tu);margin-top:5px">Position face here</div>
+                            </div>
+                        </div>
+ *@                        
+
+                                 <div class="mt-3">
+
+                            <div class="sec-title">
+                                Upload Selfie
+                            </div>
+
+                            <p class="sec-sub">
+                                Clear face photo required for approval
+                            </p>
+
+                            <div class="doc-preview-box">
+
+                                @if (string.IsNullOrEmpty(SelfiePreview))
+                                {
+                                    <label for="selfieUpload"
+                                           class="input-label mb-0 w-100">
+
+                                        <div class="upload-box"
+                                             style="height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+
+                                            <i class="bi bi-camera-fill"
+                                               style="font-size:52px"></i>
+
+                                            <strong class="mt-2">
+                                                UPLOAD SELFIE
+                                            </strong>
+
+                                        </div>
+
+                                    </label>
+                                }
+                                else
+                                {
+                        <div class="preview-wrapper selfie-center">
+
+                            <img src="@SelfiePreview"
+                                 class="selfie-preview-image" />
+
+                                        <button type="button"
+                                                class="remove-btn"
+                                                @onclick="RemoveSelfie">
+
+                                            <i class="bi bi-x-lg"></i>
+
+                                        </button>
+
+                                    </div>
+                                }
+
+                                <InputFile id="selfieUpload"
+                                           hidden
+                                           OnChange="@(e => HandlePreview(
+                                                                             e,
+                                                                                                            f => SelfieBytes = f,
+                                   t => SelfieContentType = t,
+                                   p => SelfiePreview = p))" />
+
+                    </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <div style="font-weight:700;font-size:14px;color:var(--td);margin-bottom:3px">Take Clean, Clear Selfie</div>
+                            <div style="font-size:12px;color:var(--tu)">Good lighting, face uncovered, looking at camera</div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+
+
+            <button class="btn btn-primary w-100" @onclick="ConfirmUpload" disabled="@(!IsDocValid())">
+                Continue
+            </button>
+        </div>
+    </div>
+}
+
+
+@code {
+
+
+    // string _name="", _phone="", _email="", _city="Hyderabad", _vehicleNum="";
+    // DateTime _dob = new(1998,4,15);
+
+    // record VO(string Name, string Icon);
+    // VO[] _vehicles = { new("Bike","bi bi-bicycle"), new("Cycle","bi bi-bicycle"), new("Car","bi bi-car-front-fill"), new("Van","bi bi-truck") };
+
+
+    //doc-upload-grid Grid List
+
+
+    // void Submit()
+    // {
+    //     AppState.IsLoggedIn = true;
+    //   AppState.ActiveOrder = AppState.GetActiveOrder();
+    //     Nav.NavigateTo("/dashboard");
+    // }
+}
+<style>
+    .otp-box {
+        width: 40px;
+        height: 40px;
+    }
+
+    .content {
+        padding: 18px 15px 0px;
+    }
+
+
+    .doc-preview-box {
+        width: 100%;
+    }
+
+    .preview-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .preview-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 2px dashed #1bb95e;
+    }
+
+    .remove-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(0,0,0,.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    .selfie-preview-image {
+        width: 220px;
+        height: 320px;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 24px;
+        border: 2px dashed #1bb95e;
+    }
+
+    .selfie-center {
+        display: flex;
+        justify-content: center;
+    }
+</style>
